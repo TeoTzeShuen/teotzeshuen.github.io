@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rclone backup privacy</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #1f2328; --bg: #ffffff; --muted: #59636e; --link: #0969da; }
+    @media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --bg: #0d1117; --muted: #9198a1; --link: #4493f8; } }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 48px 16px; }
+    h1 { font-size: 1.6rem; margin: 0 0 4px; }
+    h2 { font-size: 1.1rem; margin: 28px 0 6px; }
+    p, li { color: var(--fg); }
+    .muted { color: var(--muted); }
+    a { color: var(--link); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy policy</h1>
+    <p class="muted">rclone personal backup · last updated 9 December 2026</p>
+
+    <h2>Who uses this app</h2>
+    <p>This Google OAuth client is used only by its owner, to run <a href="https://rclone.org/">rclone</a> on the owner's own home server. No other users sign in to it.</p>
+
+    <h2>What Google data it accesses</h2>
+    <p>With the owner's consent it accesses the owner's Google Drive, to upload backup copies of the owner's own files and to list, update and delete those backups.</p>
+
+    <h2>How the data is used and stored</h2>
+    <ul>
+      <li>Drive data is used only to create, check and prune the owner's own backups.</li>
+      <li>The OAuth token is stored only on the owner's server, readable only by the owner's account.</li>
+      <li>No Google user data is sold, shared with third parties, used for advertising, or used to train AI models.</li>
+      <li>No analytics or tracking of any kind is collected.</li>
+    </ul>
+
+    <h2>Revoking access</h2>
+    <p>Access can be revoked at any time from <a href="https://myaccount.google.com/permissions">Google Account → Third-party access</a>.</p>
+
+    <h2>Contact</h2>
+    <p>Questions can be raised through the owner's GitHub profile, <a href="https://github.com/TeoTzeShuen">github.com/TeoTzeShuen</a>.</p>
+  </main>
+</body>
+</html>
