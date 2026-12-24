@@ -1,0 +1,98 @@
+{
+  "liminal": {
+    "film": "Liminal 640T",
+    "base": "#ce8c66",
+    "frames": [
+      {
+        "id": "liminal-1",
+        "alt": "A tree-lined path at night, lit by one bright street lamp",
+        "variants": [
+          "neg",
+          "pos",
+          "micro"
+        ],
+        "micro": {
+          "x": 0.471,
+          "y": 0.812,
+          "fovMm": 0.15
+        },
+        "focus": {
+          "x": 0.61,
+          "y": 0.34
+        }
+      },
+      {
+        "id": "liminal-2",
+        "alt": "An old clock tower with two glowing dials, in front of an office block with lit windows",
+        "variants": [
+          "neg",
+          "pos",
+          "micro"
+        ],
+        "micro": {
+          "x": 0.413,
+          "y": 0.735,
+          "fovMm": 0.15
+        },
+        "focus": {
+          "x": 0.46,
+          "y": 0.71
+        }
+      },
+      {
+        "id": "liminal-3",
+        "alt": "Double street lanterns along the yellow wall of a narrow old street",
+        "variants": [
+          "neg",
+          "pos",
+          "micro"
+        ],
+        "micro": {
+          "x": 0.429,
+          "y": 0.838,
+          "fovMm": 0.15
+        },
+        "focus": {
+          "x": 0.36,
+          "y": 0.77
+        }
+      },
+      {
+        "id": "liminal-4",
+        "alt": "A tiered glass-rod chandelier glowing in a dark hall",
+        "variants": [
+          "neg",
+          "pos",
+          "micro"
+        ],
+        "micro": {
+          "x": 0.287,
+          "y": 0.475,
+          "fovMm": 0.15
+        },
+        "focus": {
+          "x": 0.32,
+          "y": 0.6
+        }
+      },
+      {
+        "id": "liminal-5",
+        "alt": "A city skyline at night, reflected in a dark harbour",
+        "variants": [
+          "neg",
+          "pos",
+          "micro"
+        ],
+        "micro": {
+          "x": 0.463,
+          "y": 0.65,
+          "fovMm": 0.15
+        },
+        "focus": {
+          "x": 0.5,
+          "y": 0.46
+        }
+      }
+    ]
+  }
+}

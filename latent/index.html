@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent, a film simulator for Mac</title>
+<meta name="description" content="A physically-based analog film and silver halide crystal simulator for Apple Silicon Macs.">
+<meta name="theme-color" content="#fbfdff">
+<link rel="canonical" href="https://teotzeshuen.github.io/latent/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://teotzeshuen.github.io/latent/">
+<meta property="og:title" content="Latent">
+<meta property="og:description" content="A physically-based analog film and silver halide crystal simulator for Apple Silicon Macs.">
+<meta property="og:image" content="https://teotzeshuen.github.io/latent/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A strip of colour negatives on a light table. A loupe turns the frame under it into a print.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="icon.webp">
+<link rel="apple-touch-icon" href="touch-icon.jpg">
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// The scene needs WebGL 2 and movement. Without them, or without scripts, the page is the same text with still images.
+try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('table'); } catch {}
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+<script type="module">
+if (document.documentElement.classList.contains('table'))
+  import('./js/main.js').catch(e => { console.warn(e); document.documentElement.classList.remove('table'); });
+</script>
+</head>
+<body>
+<div id="table" tabindex="0" role="application" aria-label="Light table" aria-describedby="table-help"><canvas id="gl"></canvas></div>
+<div id="labels" aria-hidden="true"></div>
+<p id="table-help" class="spoken">A strip of film lies on a light table, and a loupe shows the print of the frame under it. Arrow keys move the loupe. Hold Space or Enter to look down to the grain.</p>
+
+<main>
+<section class="screen" id="top">
+  <div class="pin">
+    <div class="head"><h1>Latent</h1></div>
+    <figure class="still">
+      <div class="film"><img src="img/liminal-2-neg.webp" width="1440" height="960" loading="lazy" alt="The negative: a clock tower on orange film, its lit dials dark with a blue-green halo"></div>
+      <img src="img/liminal-2-pos.webp" width="1440" height="960" loading="lazy" alt="The print: the clock tower at night, its dials glowing">
+      <figcaption>A negative on Liminal 640T, and its print.</figcaption>
+    </figure>
+    <div class="foot">
+      <p>A physically-based analog film and silver halide crystal simulator for Apple Silicon Macs.</p>
+      <div class="actions"><a class="btn" href="https://github.com/TeoTzeShuen/latent/releases">Download for Mac</a><a class="quiet" href="https://github.com/TeoTzeShuen/latent">Source on GitHub</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen stop" id="spectrum">
+  <div class="pin">
+    <figure class="still"><img src="img/still-spectrum.webp" width="1128" height="1080" loading="lazy" alt="A warm beam opens into 81 coloured rays. Their upper ends form the pixel’s spectrum, low in blue and high in red."></figure>
+    <div class="foot">
+      <h2>Spectrum</h2>
+      <p>A pixel is three numbers, but film responds to a whole spectrum. Latent works out a smooth one that matches the pixel, in 81 bands from 380 to 780 nm.</p>
+      <math display="block"><mi>R</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>max</mi><mo stretchy="false">(</mo><mi>R</mi><mo>,</mo><mi>G</mi><mo>,</mo><mi>B</mi><mo stretchy="false">)</mo><mrow><mo>(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo>)</mo></mrow><mrow><mn>2</mn><msqrt><mn>1</mn><mo>+</mo><mi>p</mi><msup><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></msqrt></mrow></mfrac><mo>)</mo></mrow></math>
+    </div>
+  </div>
+</section>
+
+<section class="screen stop" id="exposure">
+  <div class="pin">
+    <figure class="still"><img src="img/still-exposure.webp" width="1128" height="1080" loading="lazy" alt="The rays pass three sheets of gelatin and a yellow filter. The edge of each sheet is a layer’s sensitivity curve, and the light under it is its exposure: 0.24 blue, 0.33 green, 0.53 red."></figure>
+    <div class="foot">
+      <h2>Exposure</h2>
+      <p>Each band is multiplied by the scene light and by the sensitivity of each film layer, then added up. The result is one exposure per layer.</p>
+      <math display="block"><msub><mi>E</mi><mi>c</mi></msub><mo>=</mo><msubsup><mo>∫</mo><mn>380</mn><mn>780</mn></msubsup><mi>L</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mspace width=".15em"></mspace><mi>R</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mspace width=".15em"></mspace><msub><mi>S</mi><mi>c</mi></msub><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mspace width=".25em"></mspace><mi>d</mi><mi>λ</mi></math>
+    </div>
+  </div>
+</section>
+
+<section class="screen stop" id="halation">
+  <div class="pin">
+    <figure class="still"><img src="img/still-halation.webp" width="1128" height="1080" loading="lazy" alt="Light scattered into the film base is reflected at its back beyond 42.2 degrees and lands in the red layer as a ring."></figure>
+    <div class="foot">
+      <h2>Halation</h2>
+      <p>Some light passes through all three layers and reaches the back of the film. Past 42.2° it is reflected into them again. The size of the halo comes from the thickness of the film base.</p>
+      <math display="block"><msub><mi>θ</mi><mi>c</mi></msub><mo>=</mo><mi>arcsin</mi><mrow><mo>(</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo>)</mo></mrow><mo>,</mo><mspace width=".8em"></mspace><msub><mi>r</mi><mi>c</mi></msub><mo>=</mo><mn>2</mn><mi>d</mi><mspace width=".15em"></mspace><mi>tan</mi><msub><mi>θ</mi><mi>c</mi></msub></math>
+    </div>
+  </div>
+</section>
+
+<section class="screen stop" id="development">
+  <div class="pin">
+    <figure class="still"><img src="img/still-development.webp" width="1128" height="1080" loading="lazy" alt="Three characteristic curves as sheets of film, dyed cyan, magenta and yellow up to the pixel’s densities: 1.07, 0.88 and 0.50."></figure>
+    <div class="foot">
+      <h2>Development</h2>
+      <p>The film’s characteristic curve turns exposure into density. Exposure time, push and pull, and the inhibitors released during development all change the result.</p>
+      <math display="block"><mi>log</mi><msub><mi>E</mi><mtext>eff</mtext></msub><mo>=</mo><mi>log</mi><mi>E</mi><mo>−</mo><mi>M</mi><mo stretchy="false">(</mo><mi>D</mi><mo>∗</mo><msub><mi>G</mi><mi>σ</mi></msub><mo stretchy="false">)</mo></math>
+    </div>
+  </div>
+</section>
+
+<section class="screen stop" id="grain">
+  <div class="pin">
+    <figure class="still"><img src="img/still-grain.webp" width="1128" height="1080" loading="lazy" alt="Three layers of silver halide crystals. Inside the pixel 6 of 61, 17 of 71 and 32 of 87 have developed and are surrounded by dye."></figure>
+    <div class="foot">
+      <h2>Grain</h2>
+      <p>The density sets how likely each crystal is to develop. Latent places the crystals one by one, and gets the same ones every time without storing them.</p>
+      <math display="block"><mi>p</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>+</mo><mfrac><msup><mi>x</mi><mn>2</mn></msup><mn>2</mn></mfrac><mo>+</mo><mfrac><msup><mi>x</mi><mn>3</mn></msup><mn>6</mn></mfrac><mo>)</mo></mrow><mo>,</mo><mspace width=".8em"></mspace><mi>x</mi><mo>=</mo><mi>μ</mi><msub><mi>a</mi><mi>s</mi></msub></math>
+    </div>
+  </div>
+</section>
+
+<section class="screen stop" id="scan">
+  <div class="pin">
+    <figure class="still"><img src="img/still-scan.webp" width="1128" height="1080" loading="lazy" alt="Light from a new lamp, coloured by the dyes, opens into 81 rays again. The scanner’s three responses collect it into one pixel, which is inverted from a dull brown to orange."></figure>
+    <div class="foot">
+      <h2>Scan</h2>
+      <p>To read the negative, Latent shines a light through it and calculates what the dyes let through in each band. The scanner’s red, green and blue responses turn that back into a pixel.</p>
+      <math display="block"><msub><mi>D</mi><mi>c</mi></msub><mo>=</mo><mo>−</mo><msub><mi>log</mi><mn>10</mn></msub><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>W</mi><mi>c</mi></msub><mo stretchy="false">(</mo><msub><mi>λ</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mspace width=".15em"></mspace><mi>T</mi><mo stretchy="false">(</mo><msub><mi>λ</mi><mi>i</mi></msub><mo>)</mo></mrow><msub><mi>T</mi><mrow><mtext>base</mtext><mo>,</mo><mi>c</mi></mrow></msub></mfrac></math>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="download">
+  <div class="pin">
+    <div class="head">
+      <h2>Download</h2>
+      <p>Latent needs macOS 26 or later and a Mac with Apple Silicon.</p>
+      <ol>
+        <li>Unzip it and move Latent to Applications.</li>
+        <li>Open it. macOS blocks it the first time, because the app isn’t notarized.</li>
+        <li>Go to System Settings &gt; Privacy &amp; Security and click Open Anyway.</li>
+      </ol>
+      <div class="actions"><a class="btn" href="https://github.com/TeoTzeShuen/latent/releases">Download for Mac</a><a class="quiet" href="https://github.com/TeoTzeShuen/latent">Source on GitHub</a></div>
+      <p><a href="https://github.com/TeoTzeShuen/latent/blob/main/METHODOLOGY.md">How it all works, with the formulas</a></p>
+    </div>
+    <div class="stage"><img class="still" src="img/liminal-2-pos.webp" width="1440" height="960" loading="lazy" alt="The finished photo: a clock tower at night with two glowing dials"></div>
+    <footer class="foot">
+      <p>Latent is open source under the <a href="https://github.com/TeoTzeShuen/latent/blob/main/LICENSE">MIT License</a>. The photos are the author’s and not covered by it.</p>
+      <p>Liminal 640T is an invented film, included with Latent. Its data is derived from <a href="https://github.com/JanLohse/spectral_film_lut">spectral_film_lut</a> by Jan Lohse (MIT).</p>
+      <p>This page uses <a href="vendor/three/LICENSE">three.js</a> (MIT), <a href="fonts/OFL-funnel-display.txt">Funnel Display</a> and <a href="fonts/OFL-dotgothic16.txt">DotGothic16</a> (OFL).</p>
+    </footer>
+  </div>
+</section>
+</main>
+</body>
+</html>
