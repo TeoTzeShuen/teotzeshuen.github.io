@@ -147,11 +147,26 @@ const yOf = s => {
   const i = clamp(Math.floor(s), 0, LAST - 1);
   return mix(screens[i].top, screens[i + 1].top, s - i);
 };
+const bezier = (x1, y1, x2, y2) => {
+  const at = (a, b, t) => (((1 - 3 * b + 3 * a) * t + 3 * b - 6 * a) * t + 3 * a) * t;
+  const dt = (a, b, t) => (3 * (1 - 3 * b + 3 * a) * t + 2 * (3 * b - 6 * a)) * t + 3 * a;
+  return x => {
+    let lo = 0, hi = 1, t = x;
+    for (let i = 0; i < 8; i++) {
+      const e = at(x1, x2, t) - x, d = dt(x1, x2, t);
+      if (Math.abs(e) < 1e-5) break;
+      if (e > 0) hi = t; else lo = t;
+      t = d > 1e-4 ? clamp(t - e / d, lo, hi) : (lo + hi) / 2;
+    }
+    return at(y1, y2, t);
+  };
+};
+const stepEase = bezier(.37, 0, .63, 1);
 function stepTo(idx, focus) {
   const goal = screens[idx].stop;
   start();
   mode = 'rest'; travel = 0; table.style.cursor = 'default'; holding = false;
-  glide = { idx, from: scrollY, to: yOf(goal), t0: performance.now(), ms: clamp(900 + Math.abs(goal - target()) * 1100, 1200, 2400), focus };
+  glide = { idx, from: scrollY, to: yOf(goal), t0: performance.now(), ms: clamp(1400 + Math.abs(goal - target()) * 2600, 2200, 4400), focus };
   wake();
 }
 const origin = new THREE.Vector3(); // the followed pixel on the table, where the scene below it hangs
@@ -206,7 +221,7 @@ function frame(now) {
   const to = (v, goal, rate, eps) => { if (Math.abs(goal - v) < eps) return goal; busy = true; return v + (goal - v) * (1 - Math.exp(-dt * rate)); };
 
   if (glide) {
-    const u = clamp((now - glide.t0) / glide.ms, 0, 1), k = u * u * u * (u * (u * 6 - 15) + 10);
+    const u = clamp((now - glide.t0) / glide.ms, 0, 1), k = stepEase(u);
     scrollTo(0, mix(glide.from, glide.to, k));
     if (u < 1) busy = true;
     else { const done = glide; glide = null; if (done.focus) screens[done.idx].step?.focus({ preventScroll: true }); }
