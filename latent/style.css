@@ -9,7 +9,10 @@ a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px
 a:hover { color: var(--paint); }
 :focus-visible { outline: 3px solid var(--paint); outline-offset: 3px; border-radius: 3px; }
 
-h1 { font-weight: 500; font-size: clamp(64px, 11vw, 184px); line-height: .8; letter-spacing: -.055em; margin-left: -.05em; padding: .06em 0 .02em; }
+h1 { display: inline-flex; align-items: center; gap: .13em; font-weight: 500; font-size: clamp(64px, 11vw, 184px); line-height: .8; letter-spacing: -.055em; margin-left: -.03em; padding: .06em 0 .02em; }
+.logo { width: .76em; height: .76em; margin-top: .04em; flex: none; display: block; }
+.logo .grain { fill: currentColor; }
+.logo .core { fill: var(--paint); }
 h2 { font-weight: 500; font-size: clamp(38px, 5vw, 84px); line-height: .96; letter-spacing: -.04em; text-wrap: balance; }
 .foot p { max-width: 46ch; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
