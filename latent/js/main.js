@@ -41,13 +41,13 @@ FOLLOWED.u.pixel.value.set(D.photo.cropX, D.photo.cropY, photo.wide, 1);
 // The screens. On the first one: `tilt` in radians, `rest` the frame the loupe waits on, `at` where on the screen (0..1).
 const hold = touch ? 'Keep still to see' : 'Hold to see';
 const rim = [{ text: touch ? 'Drag the loupe along the film' : 'Move the loupe over the film', at: 0 }, { text: `${hold} the grain`, at: 180, side: 'bottom' }];
-// `text`: when the words of a screen come and go, in screens
+// `text`: when the words of a screen come and go, in screens; `stop`: where stepping lands
 const screens = [
-  { film: liminal, tilt: .105, rest: 1, at: .33, text: [-2, -1, .10, .22] },
-  { text: [.80, .92, 1.24, 1.38] }, { text: [1.62, 1.74, 2.24, 2.38] }, { text: [2.62, 2.74, 3.22, 3.36] }, { text: [3.60, 3.72, 4.24, 4.38] },
-  { text: [4.62, 4.74, 5.16, 5.28] }, { text: [5.58, 5.70, 6.40, 6.52] }, { text: [6.89, 6.985, 99, 100] },
+  { film: liminal, tilt: .105, rest: 1, at: .33, text: [-2, -1, .10, .22], stop: 0 },
+  { text: [.80, .92, 1.24, 1.38], stop: 1 }, { text: [1.62, 1.74, 2.24, 2.38], stop: 2.04 }, { text: [2.62, 2.74, 3.22, 3.36], stop: 3 }, { text: [3.60, 3.72, 4.24, 4.38], stop: 4 },
+  { text: [4.62, 4.74, 5.16, 5.28], stop: 5.02 }, { text: [5.58, 5.70, 6.40, 6.52], stop: 6.09 }, { text: [6.89, 6.985, 99, 100], stop: 7 },
 ];
-$$('.screen').forEach((el, i) => Object.assign(screens[i], { el, pin: $('.pin', el), blocks: $$('.head > *, .foot > *', el) }));
+$$('.screen').forEach((el, i) => Object.assign(screens[i], { el, pin: $('.pin', el), blocks: $$('.head > *, .foot > *', el), step: $('.step', el) }));
 const LAST = screens.length - 1;
 
 // Pixels and millimetres
@@ -77,9 +77,10 @@ function layout() {
   field.setSize(n, n);
   const phone = W < 700, reach = OUTER * P * 1.05;
   // a new window size keeps the screen you are on
-  const here = Math.round(S), was = screens[here].top, rested = was !== undefined && Math.abs(target() - here) < .15;
+  const here = clamp(Math.round(S), 0, LAST), was = screens[here].top !== undefined ? yOf(screens[here].stop) : undefined, rested = was !== undefined && Math.abs(target() - screens[here].stop) < .15;
   screens.forEach(s => { s.top = s.el.offsetTop; });
-  if (rested && Math.abs(was - screens[here].top) > 1) scrollTo(0, screens[here].top);
+  if (glide) glide.to = yOf(screens[glide.idx].stop);
+  else if (rested && Math.abs(was - yOf(screens[here].stop)) > 1) scrollTo(0, yOf(screens[here].stop));
   for (const s of screens) {
     const flow = getComputedStyle(s.pin).position !== 'fixed';
     s.rects = s.blocks.map(b => { const r = b.getBoundingClientRect(); return { x0: r.left, x1: r.right, y0: r.top + (flow ? scrollY : 0), y1: r.bottom + (flow ? scrollY : 0), head: !!b.closest('.head') }; }).filter(r => r.x1 > r.x0);
@@ -131,7 +132,7 @@ function clear(p, s, reach) {
 }
 
 // State. Everything on the table follows from the scroll position S and the loupe's pixel position.
-let S = 0, T = 0, last = 0, running = false, intro = 0, ready = false, started = false;
+let S = 0, T = 0, last = 0, running = false, intro = 0, ready = false, started = false, glide = null;
 let deep = 0, plunge = 0, dive = null, holding = false, lit = 0, inside = false, twist = 0, spin = 0, ink = 1;
 const at = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
 let mode = 'rest'; // who leads the loupe: rest, pointer or keys
@@ -141,6 +142,18 @@ const target = () => {
   for (let i = 0; i < LAST; i++) if (y < screens[i + 1].top) return i + clamp((y - screens[i].top) / (screens[i + 1].top - screens[i].top), 0, 1);
   return LAST;
 };
+const yOf = s => {
+  if (s >= LAST) return screens[LAST].top;
+  const i = clamp(Math.floor(s), 0, LAST - 1);
+  return mix(screens[i].top, screens[i + 1].top, s - i);
+};
+function stepTo(idx, focus) {
+  const goal = screens[idx].stop;
+  start();
+  mode = 'rest'; travel = 0; table.style.cursor = 'default'; holding = false;
+  glide = { idx, from: scrollY, to: yOf(goal), t0: performance.now(), ms: clamp(900 + Math.abs(goal - target()) * 1100, 1200, 2400), focus };
+  wake();
+}
 const origin = new THREE.Vector3(); // the followed pixel on the table, where the scene below it hangs
 function follow() { liminal.obj.updateMatrixWorld(); origin.copy(spotOf(D.photo.cropX, D.photo.cropY)); journey.root.position.copy(origin); journey.root.updateMatrixWorld(true); }
 const setPose = (o, p, along) => {
@@ -192,6 +205,12 @@ function frame(now) {
   // goes towards a value and reports whether it is there yet
   const to = (v, goal, rate, eps) => { if (Math.abs(goal - v) < eps) return goal; busy = true; return v + (goal - v) * (1 - Math.exp(-dt * rate)); };
 
+  if (glide) {
+    const u = clamp((now - glide.t0) / glide.ms, 0, 1), k = u * u * u * (u * (u * 6 - 15) + 10);
+    scrollTo(0, mix(glide.from, glide.to, k));
+    if (u < 1) busy = true;
+    else { const done = glide; glide = null; if (done.focus) screens[done.idx].step?.focus({ preventScroll: true }); }
+  }
   T = target();
   S = to(S, T, 11, 2e-4); scroll.value = S;
   if (ready && intro < 1) { intro = Math.min(1, intro + dt / 2.6); busy = true; }
@@ -391,6 +410,21 @@ table.addEventListener('keydown', e => {
 table.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { holding = false; e.preventDefault(); wake(); } });
 for (const n of ['focus', 'blur']) table.addEventListener(n, () => { if (n === 'blur') holding = false; wake(); });
 
+// Stepping between screens, and cancelling on manual scroll.
+const cancelGlide = () => { glide = null; };
+for (const n of ['wheel', 'touchstart']) addEventListener(n, cancelGlide, { passive: true });
+addEventListener('keydown', e => {
+  if (glide && /^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) cancelGlide();
+});
+for (const s of screens) s.step?.addEventListener('click', e => {
+  const id = e.currentTarget.getAttribute('href')?.slice(1);
+  const idx = screens.findIndex(x => x.el.id === id);
+  if (idx < 0) return;
+  e.preventDefault();
+  if (e.detail) e.currentTarget.blur();
+  stepTo(idx, e.detail === 0);
+});
+
 addEventListener('scroll', () => {
   start();
   if (Math.abs(target() - S) > .1 || mode === 'rest') { mode = 'rest'; travel = 0; table.style.cursor = 'default'; if (!finger) holding = false; }
@@ -398,8 +432,8 @@ addEventListener('scroll', () => {
 }, { passive: true });
 // Tabbing to something on another screen goes there.
 screens.forEach(s => s.pin.addEventListener('focusin', e => {
-  if (s.flow || !e.target.matches(':focus-visible') || Math.abs(target() - screens.indexOf(s)) < .1) return;
-  scrollTo({ top: s.top, behavior: 'smooth' });
+  if (glide || s.flow || !e.target.matches(':focus-visible') || Math.abs(target() - s.stop) < .15) return;
+  scrollTo({ top: yOf(s.stop), behavior: 'smooth' });
 }));
 canvas.addEventListener('webglcontextlost', () => document.documentElement.classList.remove('table'));
 canvas.addEventListener('webglcontextrestored', () => { document.documentElement.classList.add('table'); layout(); });

@@ -15,6 +15,12 @@ h2 { font-weight: 500; font-size: clamp(38px, 5vw, 84px); line-height: .96; lett
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 .btn { background: var(--paint); color: #fff; font-weight: 600; text-decoration: none; padding: 14px 22px; border-radius: 8px; white-space: nowrap; }
 .btn:hover { background: var(--paint-deep); color: #fff; }
+.step { display: inline-flex; align-items: center; gap: .45em; padding: 13px 20px; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); border-radius: 8px; text-decoration: none; font-weight: 500; white-space: nowrap; transition: border-color .2s, background-color .2s, color .2s; }
+.step:hover { border-color: var(--paint); background: color-mix(in srgb, var(--paint) 8%, transparent); color: var(--paint); }
+.step small { font-size: .82em; font-weight: 400; opacity: .62; }
+.step .arrow { display: inline-block; transition: transform .2s ease; }
+.step:hover .arrow { transform: translateY(2px); }
+#download .step:hover .arrow { transform: translateY(-2px); }
 .quiet { white-space: nowrap; }
 .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -49,6 +55,9 @@ h2 { font-weight: 500; font-size: clamp(38px, 5vw, 84px); line-height: .96; lett
 .stop .foot > * { width: fit-content; }
 .stop .foot p { max-width: 32ch; }
 .stop math { font-size: .92em; color: var(--dim); }
+.stop .step { padding: 10px 16px; font-size: .88em; background: rgba(0, 0, 0, .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-color: color-mix(in srgb, var(--lit) 26%, transparent); }
+.stop .step:hover { border-color: var(--mask); background: color-mix(in srgb, var(--mask) 14%, transparent); color: var(--lit); }
+.stop .step:hover .arrow { color: var(--mask); }
 .table .stop .pin { justify-content: flex-end !important; }
 #labels { position: fixed; inset: 0; overflow: hidden; pointer-events: none; color: var(--lit); font-size: 16px; line-height: 1.25; font-variant-numeric: tabular-nums; }
 #labels span { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
@@ -87,11 +96,15 @@ html:not(.table) #download .pin { min-height: 0; gap: 60px 5vw; }
   #download .pin { padding-inline: 20px; }
   .actions { gap: 12px 16px; }
   .btn { padding-inline: 18px; }
+  .step { padding: 11px 16px; }
+  .stop .step { padding: 8px 14px; }
 }
 @media (max-height: 520px) {
   body { font-size: 15px; line-height: 1.4; }
   h1 { font-size: 56px; } h2 { font-size: 30px; }
   .btn { padding: 10px 16px; }
+  .step { padding: 9px 14px; }
+  .stop .step { padding: 7px 12px; }
   .table .screen:not(:last-of-type) .pin { padding-block: 14px; }
   .table #top .foot { flex-wrap: nowrap; }
 }
