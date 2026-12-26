@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first photo, Latent</title>
+<meta name="description" content="Take one RAW photo through Latent, from opening the app to exporting a finished file.">
+<meta name="theme-color" content="#fbfdff">
+<link rel="canonical" href="https://teotzeshuen.github.io/latent/guide/">
+<link rel="icon" type="image/webp" href="../icon.webp">
+<link rel="apple-touch-icon" href="../touch-icon.jpg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pages.css">
+<style>
+.page figure { max-width: 760px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../"><svg class="logo" viewBox="8 6 86 88" aria-hidden="true"><path class="core" d="M68.0 42.3Q70.0 44.4 69.1 47.1L64.8 61.2Q64.0 64.0 61.2 64.6L46.8 68.0Q44.0 68.6 42.0 66.5L32.0 55.7Q30.0 53.6 30.9 50.9L35.2 36.8Q36.0 34.0 38.8 33.4L53.2 30.0Q56.0 29.4 58.0 31.5Z"/><path class="grain" d="M40.4 29.7Q41.0 31.7 39.5 33.3L31.8 41.3Q30.3 42.9 28.2 42.4L17.3 39.7Q15.2 39.1 14.6 37.1L11.6 26.3Q11.0 24.3 12.5 22.7L20.2 14.7Q21.7 13.1 23.8 13.6L34.7 16.3Q36.8 16.9 37.4 18.9Z"/><path class="grain" d="M48.4 9.7Q50.6 8.6 50.5 11.1L50.0 17.4Q49.8 19.8 47.8 18.5L42.6 14.9Q40.5 13.5 42.7 12.5Z"/><path class="grain" d="M80.1 25.2Q83.3 28.6 78.7 29.6L62.4 33.1Q57.9 34.0 59.3 29.6L64.4 13.8Q65.9 9.3 69.0 12.8Z"/><path class="grain" d="M89.9 47.1Q90.5 48.3 89.8 49.4L86.7 54.4Q86.0 55.5 84.6 55.5L78.9 55.3Q77.5 55.2 76.9 54.0L74.1 48.9Q73.5 47.7 74.2 46.6L77.3 41.6Q78.0 40.5 79.4 40.5L85.1 40.7Q86.5 40.8 87.1 42.0Z"/><path class="grain" d="M87.5 75.2Q88.2 77.2 86.7 78.8L79.2 87.1Q77.8 88.7 75.7 88.3L64.8 86.0Q62.6 85.5 62.0 83.5L58.5 72.8Q57.8 70.8 59.3 69.2L66.8 60.9Q68.2 59.3 70.3 59.7L81.2 62.0Q83.4 62.5 84.0 64.5Z"/><path class="grain" d="M54.9 85.1Q55.9 87.7 53.2 88.8L46.4 91.4Q43.8 92.4 42.7 89.7L40.1 82.9Q39.1 80.3 41.8 79.2L48.6 76.6Q51.2 75.6 52.3 78.3Z"/><path class="grain" d="M37.1 69.6Q40.3 73.7 35.2 74.4L17.1 76.9Q12.0 77.7 13.9 72.9L20.8 55.9Q22.7 51.2 25.9 55.2Z"/></svg>Latent</a>
+  <nav aria-label="Pages"><ul>
+    <li><a href="../guide/" aria-current="page">Guide</a></li>
+    <li><a href="../help/">Help</a></li>
+    <li><a href="https://github.com/TeoTzeShuen/latent/releases">Download</a></li>
+  </ul></nav>
+</header>
+<main class="page">
+<h1>Your first photo</h1>
+<p>This guide walks through one photo in Latent, from adding a RAW file to exporting it. It takes about five minutes. Everything else is in <a href="../help/">Help</a>.</p>
+
+<section id="open">
+<h2>1. Open Latent for the first time</h2>
+<p>If Latent is already open, skip ahead. It needs an Apple Silicon Mac, M1 or later, running macOS 26 or later.</p>
+<p>Unzip the download and move Latent to Applications. macOS blocks it the first time you open it, because Apple has not checked the app. Go to System Settings &gt; Privacy &amp; Security, scroll down to the message about Latent and click Open Anyway. If macOS still stops it, see <a href="../help/#install">Install in Help</a>.</p>
+</section>
+
+<section id="add-photo">
+<h2>2. Add a photo on the Light Table</h2>
+<p>Latent starts on the Light Table, where you browse and pick photos. Drag a RAW file onto the window, click Add Photos… in the centre, or press <kbd>⌘O</kbd> to choose one. Your photo stays where it is on disk. Latent only remembers where to find it.</p>
+<p>The photo appears as a thumbnail on the Light Table. If you drag a folder onto the window, Latent adds the RAW files inside it.</p>
+<figure>
+  <img src="img/light-table.webp" width="1460" height="920" alt="The Light Table window with one coastal photo thumbnail selected, the sidebar on the left, the film strip at the bottom and photo details on the right.">
+  <figcaption>The Light Table after adding a RAW photo.</figcaption>
+</figure>
+<p>Latent opens RAW files from most cameras. JPEG, PNG and HEIC files don’t open, because the film needs the unprocessed light a RAW file holds. <a href="../help/#light-table">Light Table in Help</a> lists the supported files.</p>
+</section>
+
+<section id="darkroom">
+<h2>3. Open it in the Darkroom</h2>
+<p>Double-click the photo on the Light Table to open it in the Darkroom, or select it and press <kbd>D</kbd> or <kbd>Return</kbd>. Latent switches to the Darkroom tab and decodes the RAW file into a preview with the default film applied.</p>
+<figure>
+  <img src="img/darkroom.webp" width="1460" height="920" loading="lazy" alt="The Darkroom window showing the coastal sunset photo on Liminal 640T film, with the film strip at the bottom, adjustment controls in the right panel and the Develop button at top right.">
+  <figcaption>The photo open in the Darkroom with the default film applied.</figcaption>
+</figure>
+</section>
+
+<section id="choose-film">
+<h2>4. Choose a film in the film strip</h2>
+<p>The film strip runs along the bottom of the Darkroom, and <kbd>⌥⌘F</kbd> hides or shows it. You can also pick a film from the menu at the top of the right panel.</p>
+<p>A new install has one film, Liminal 640T. It is an invented colour film made for warm indoor light, and bright lights on it get a red-orange glow.</p>
+<p>Other films come in packs. The Kodak Starter Pack is on the <a href="https://github.com/TeoTzeShuen/latent/releases">Releases page</a>, next to the app, and <a href="../help/#packs">Film packs in Help</a> has the details. Unzip it and drag the folder onto the window to add its films to the strip, then click one to use it on your photo.</p>
+</section>
+
+<section id="adjust">
+<h2>5. Adjust exposure and compare</h2>
+<p>In Exposure &amp; Light in the right panel, drag Exposure to make the photo brighter or darker. Each full step, +1 or −1 EV, doubles or halves the light. Scan Contrast in the same section makes the photo softer or stronger. Press <kbd>⌘Z</kbd> to undo a change.</p>
+<p>To switch between your edit and the unprocessed scan, press <kbd>\</kbd> or click the Before icon in the top toolbar. For a side-by-side view with a vertical divider you can drag, press <kbd>⇧\</kbd> or click the Split icon. Press either key again to go back to your edit.</p>
+<figure>
+  <img src="img/compare.webp" width="1460" height="920" loading="lazy" alt="Split Compare in the Darkroom with the unprocessed scan on the left, the Liminal 640T film look on the right, and Exposure set to +0.50 EV and Scan Contrast to 1.12 in the right panel.">
+  <figcaption>Split Compare showing the unprocessed scan on the left and the edited film look on the right.</figcaption>
+</figure>
+<p>See <a href="../help/#darkroom">Darkroom in Help</a> for the rest of the controls, including white balance, halation and cropping.</p>
+</section>
+
+<section id="develop">
+<h2>6. Develop at full size</h2>
+<p>While you move sliders, Latent renders a smaller preview, up to 1400 pixels on the long edge, with a fast approximation of grain so edits stay smooth.</p>
+<p>Click Develop at the top right or press <kbd>⌘D</kbd>. Latent decodes the full RAW file and simulates every silver halide crystal at full resolution. These crystals are the light-sensitive grains in real film. Developing takes a few seconds on a standard photo, and longer on a large one.</p>
+<p>Press <kbd>⌘1</kbd> to zoom to 100% and inspect the real grain, then <kbd>⌘0</kbd> to fit the photo to the window again. If you move a film slider afterwards, Latent drops back to the preview until you develop again. Cropping keeps the developed image.</p>
+<figure>
+  <img src="img/develop.webp" width="1460" height="920" loading="lazy" alt="The developed coastal photo zoomed to 100% in the Darkroom, showing fine colour film grain across the clouds and trees, with a notice at the bottom reading Developed 4032×3024 (10.27B crystals) in 2.35 s.">
+  <figcaption>The developed photo at 100% zoom with full crystal grain.</figcaption>
+</figure>
+</section>
+
+<section id="export">
+<h2>7. Export</h2>
+<p>Click the Export icon in the toolbar, press <kbd>⇧⌘E</kbd>, or choose File &gt; Export Image…, then pick where to save the file. The format defaults to TIFF, which suits further editing, or you can switch to JPEG for a smaller file to share. Latent leaves out the photo’s location unless you tick Include GPS location.</p>
+<p>Click Save. If you haven’t changed the photo since developing it, Latent writes the file straight away. Otherwise it develops the photo first. Your original RAW file is never changed.</p>
+<p>To export several photos at once, use the Export tab described in <a href="../help/#export">Export in Help</a>.</p>
+</section>
+
+<section id="next">
+<h2>8. Where to go next</h2>
+<ul>
+  <li>Add more films, print papers and 3D LUTs in <a href="../help/#packs">Film packs</a>.</li>
+  <li>Learn the rest of the sliders, print papers, cropping and the Grain Microscope in <a href="../help/#darkroom">Darkroom</a>.</li>
+  <li>Cull shoots, rate photos and group them into rolls on the <a href="../help/#light-table">Light Table</a>.</li>
+  <li>Export several photos in two formats at once in <a href="../help/#export">Export</a>.</li>
+  <li>Bring flags and star ratings from <a href="../help/#lightroom">Lightroom Classic</a>.</li>
+  <li>Look up keyboard controls in <a href="../help/#shortcuts">Shortcuts</a>.</li>
+  <li>Let an AI agent help sort a shoot in <a href="../help/#agents">AI agents</a>.</li>
+  <li>Fix common problems in <a href="../help/#troubleshooting">Troubleshooting</a>.</li>
+</ul>
+</section>
+</main>
+<footer class="end">
+  <p>Something wrong or missing? <a href="https://github.com/TeoTzeShuen/latent/issues">Report it on GitHub</a>.</p>
+</footer>
+</body>
+</html>

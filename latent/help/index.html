@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latent Help</title>
+<meta name="description" content="Reference for Latent on Mac: installing, Light Table, Darkroom, exporting, film packs, Lightroom Classic, AI agents, shortcuts and troubleshooting.">
+<meta name="theme-color" content="#fbfdff">
+<link rel="canonical" href="https://teotzeshuen.github.io/latent/help/">
+<link rel="icon" type="image/webp" href="../icon.webp">
+<link rel="apple-touch-icon" href="../touch-icon.jpg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../pages.css">
+<style>
+.with-toc { margin-top: 2.4em; }
+.with-toc > * { min-width: 0; }
+.toc li + li { margin-top: .35em; }
+.toc a[href^="#"] { display: inline-block; padding-block: 1px; }
+.page td:first-child { white-space: nowrap; }
+.page td { overflow-wrap: break-word; }
+.table-wrap { max-width: 760px; overflow-x: auto; margin-top: 1em; }
+.table-wrap table { margin-top: 0; }
+@media (max-width: 520px) {
+  .page td:first-child { white-space: normal; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="../"><svg class="logo" viewBox="8 6 86 88" aria-hidden="true"><path class="core" d="M68.0 42.3Q70.0 44.4 69.1 47.1L64.8 61.2Q64.0 64.0 61.2 64.6L46.8 68.0Q44.0 68.6 42.0 66.5L32.0 55.7Q30.0 53.6 30.9 50.9L35.2 36.8Q36.0 34.0 38.8 33.4L53.2 30.0Q56.0 29.4 58.0 31.5Z"/><path class="grain" d="M40.4 29.7Q41.0 31.7 39.5 33.3L31.8 41.3Q30.3 42.9 28.2 42.4L17.3 39.7Q15.2 39.1 14.6 37.1L11.6 26.3Q11.0 24.3 12.5 22.7L20.2 14.7Q21.7 13.1 23.8 13.6L34.7 16.3Q36.8 16.9 37.4 18.9Z"/><path class="grain" d="M48.4 9.7Q50.6 8.6 50.5 11.1L50.0 17.4Q49.8 19.8 47.8 18.5L42.6 14.9Q40.5 13.5 42.7 12.5Z"/><path class="grain" d="M80.1 25.2Q83.3 28.6 78.7 29.6L62.4 33.1Q57.9 34.0 59.3 29.6L64.4 13.8Q65.9 9.3 69.0 12.8Z"/><path class="grain" d="M89.9 47.1Q90.5 48.3 89.8 49.4L86.7 54.4Q86.0 55.5 84.6 55.5L78.9 55.3Q77.5 55.2 76.9 54.0L74.1 48.9Q73.5 47.7 74.2 46.6L77.3 41.6Q78.0 40.5 79.4 40.5L85.1 40.7Q86.5 40.8 87.1 42.0Z"/><path class="grain" d="M87.5 75.2Q88.2 77.2 86.7 78.8L79.2 87.1Q77.8 88.7 75.7 88.3L64.8 86.0Q62.6 85.5 62.0 83.5L58.5 72.8Q57.8 70.8 59.3 69.2L66.8 60.9Q68.2 59.3 70.3 59.7L81.2 62.0Q83.4 62.5 84.0 64.5Z"/><path class="grain" d="M54.9 85.1Q55.9 87.7 53.2 88.8L46.4 91.4Q43.8 92.4 42.7 89.7L40.1 82.9Q39.1 80.3 41.8 79.2L48.6 76.6Q51.2 75.6 52.3 78.3Z"/><path class="grain" d="M37.1 69.6Q40.3 73.7 35.2 74.4L17.1 76.9Q12.0 77.7 13.9 72.9L20.8 55.9Q22.7 51.2 25.9 55.2Z"/></svg>Latent</a>
+  <nav aria-label="Pages"><ul>
+    <li><a href="../guide/">Guide</a></li>
+    <li><a href="../help/" aria-current="page">Help</a></li>
+    <li><a href="https://github.com/TeoTzeShuen/latent/releases">Download</a></li>
+  </ul></nav>
+</header>
+<main class="page">
+<h1>Latent Help</h1>
+<p>If you are new to Latent, start with the <a href="../guide/">Guide</a>, which takes one photo from RAW file to export.</p>
+
+<div class="with-toc">
+<nav class="toc" aria-label="Topics">
+  <ul>
+    <li><a href="#install">Install and updates</a></li>
+    <li><a href="#light-table">Light Table</a></li>
+    <li><a href="#darkroom">Darkroom</a></li>
+    <li><a href="#export">Exporting</a></li>
+    <li><a href="#packs">Film packs</a></li>
+    <li><a href="#lightroom">Lightroom Classic</a></li>
+    <li><a href="#agents">AI agents</a></li>
+    <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+  </ul>
+</nav>
+
+<div>
+<section id="install">
+  <h2>Install and updates</h2>
+
+  <h3 id="requirements">Requirements</h3>
+  <p>Latent runs on macOS 26 or later on an Apple Silicon Mac, M1 or later. You do not need to install anything else.</p>
+
+  <h3 id="first-launch">Installing and opening for the first time</h3>
+  <ol>
+    <li>Download the zip from <a href="https://github.com/TeoTzeShuen/latent/releases">Releases</a>, unzip it and move Latent to Applications.</li>
+    <li>Open Latent. macOS blocks it the first time because it is not notarised, meaning Apple has not checked the app.</li>
+    <li>Open System Settings &gt; Privacy &amp; Security, scroll to the message about Latent and click Open Anyway.</li>
+  </ol>
+
+  <h3 id="updating">Updating to a new version</h3>
+  <p>Quit Latent, download the new zip and replace Latent in Applications. Your photos, catalog and add-ons live outside the app and stay intact.</p>
+  <p>If a newer version changes the catalog format, Latent shows an Update your catalog screen on launch and asks before updating. It leaves your photo files untouched and keeps a copy of the old catalog in the catalog folder. Older versions of Latent can still open an updated catalog to view it, though they cannot save changes.</p>
+
+  <h3 id="uninstall">Uninstalling and where data is kept</h3>
+  <p>Quit Latent and drag it from Applications to the Trash. Your original photo files stay where they are on disk. If you may use Latent again, stop here: your edits, flags, stars and rolls are kept.</p>
+      <p>To erase those too, delete the locations below. This can't be undone once the Trash is emptied.</p>
+  <ul>
+    <li><code>~/Library/Application Support/Latent/</code> holds your catalog, thumbnails and installed add-ons.</li>
+    <li><code>~/Library/Caches/Latent/</code> and <code>~/Library/Caches/FilmSimulation/</code> hold temporary preview copies and compiled GPU shaders.</li>
+    <li><code>~/Library/Preferences/com.latent.filmsimulation.plist</code> holds your app settings.</li>
+  </ul>
+</section>
+
+<section id="light-table">
+  <h2>Light Table</h2>
+
+  <h3 id="adding-photos">Adding photos</h3>
+  <p>Drag RAW files or folders onto the window, choose File &gt; Add Photos or Folder…, or press <kbd>⌘O</kbd>. Your photos stay where they are on disk. Latent only remembers where to find them, and skips files you have already added so you do not get duplicates. Each new batch appears under Last Import in the sidebar.</p>
+  <p>Latent opens camera RAW files (<code>.dng</code>, <code>.arw</code>, <code>.cr3</code>, <code>.cr2</code>, <code>.nef</code>, <code>.nrw</code>, <code>.raf</code>, <code>.orf</code>, <code>.rw2</code>, <code>.pef</code>, <code>.srw</code>, <code>.iiq</code>, <code>.3fr</code>, <code>.fff</code>, <code>.raw</code>), OpenEXR (<code>.exr</code>) and TIFF (<code>.tif</code>, <code>.tiff</code>). When you add a folder, Latent skips TIFF files so it does not pull in finished exports. Drag TIFF files directly onto the window to add them.</p>
+
+  <h3 id="flags-and-stars">Flags and stars</h3>
+  <p>Press <kbd>P</kbd> to pick a photo, <kbd>X</kbd> to reject it and <kbd>U</kbd> to unflag it. Press <kbd>1</kbd> to <kbd>5</kbd> to give stars and <kbd>0</kbd> to clear them. Rejected photos dim in the grid so picks stand out. You can also set flags and stars in the inspector's Cull card or the Photo menu.</p>
+
+  <h3 id="comments">Comments</h3>
+  <p>Select one photo and type in the Comment box in the inspector to add a note. Press <kbd>Return</kbd> for a new line and <kbd>Esc</kbd> to save and leave the box. Comments stay in Latent's catalog and are never written to your photo files.</p>
+
+  <h3 id="rolls">Rolls</h3>
+  <p>Rolls group photos into shoots or sets, and a photo can belong to more than one roll. Click the <code>+</code> button in the sidebar to make a roll, or select photos and choose Photo &gt; New Roll from Selection…. Drag photos onto a roll in the sidebar to add them. Right-click a roll to rename or delete it.</p>
+  <p>Inside a roll, <kbd>Delete</kbd> removes the selected photos from that roll only. Anywhere else, <kbd>Delete</kbd> asks before removing them from Latent, without touching the files on disk. To remove every rejected photo currently in view, choose Remove Rejected Photos… from the toolbar <code>…</code> menu.</p>
+
+  <h3 id="filters-and-search">Filters, sorting and search</h3>
+  <p>Use the bar above the grid to filter by Picks, Unflagged, Rejects, minimum stars, film or camera. When AI agents are enabled or there are agent edits to undo, an Agent filter appears there too.</p>
+  <p>Sort by Capture time, Date added, File name or Rating. View &gt; Group by Day separates photos by date when sorted by capture time. Press <kbd>⌘F</kbd> to search by file name or comment.</p>
+
+  <h3 id="loupe">Loupe</h3>
+  <p>On the Light Table, press <kbd>Space</kbd> to fill the window with a photo, and press it again to go back. The loupe shows the film look without grain. If you select 2 to 4 photos before pressing <kbd>Space</kbd>, Latent shows them side by side. With 5 or more selected, the arrow keys step through them one at a time.</p>
+  <p>Press <kbd>\</kbd> to view the photo without the film look, or <kbd>Z</kbd> to zoom in and check focus, also without the film look. For most RAW files, focus check shows half their resolution. Flagging or rating a single photo in the loupe moves to the next photo automatically. You can turn that off in Settings with <kbd>⌘,</kbd>.</p>
+
+  <h3 id="apply-to-many">Applying a film to many photos</h3>
+  <p>Select several photos and click any film or recipe in the film strip at the bottom to apply it to all of them at once. You can also shift exposure by a third of a stop in the inspector's Look card, or copy settings with <kbd>⇧⌘C</kbd> and paste them across selected photos with <kbd>⇧⌘V</kbd>. Press <kbd>⌘Z</kbd> to undo flags, stars, comments, film changes, rolls and removals.</p>
+</section>
+
+<section id="darkroom">
+  <h2>Darkroom</h2>
+
+  <h3 id="film-strip">Film strip</h3>
+  <p>The film strip at the bottom previews your photo in every enabled film, grouped under BW, CN, CINE and E-6. If the open photo uses a hidden film, that film appears too. Your saved recipes sit under RECIPES at the end. Click a coloured group tag to collapse or expand it, or press <kbd>⌥⌘F</kbd> to hide or show the strip. A red RJ badge marks remjet-removed films and recipes that use them.</p>
+
+  <h3 id="inspector">Inspector controls</h3>
+  <p>Choose your film from the menu at the top of the inspector. Double-click any slider's label to reset that slider, or click the reset arrow on a section header to reset that section.</p>
+  <ul>
+    <li><strong>Print &amp; Scan</strong> chooses how the film becomes a picture. Scanner gives a neutral scan, a print paper gives the look of an enlarger print, and a 3D LUT adds a colour look to the scan. Negative shows the film itself. Half, 35mm, 120 and 4×5 set the film size: the larger the film, the finer the grain looks.</li>
+        <li><strong>Exposure &amp; Light</strong> adjusts brightness by up to 4 stops either way, along with the light reaching the film. White Balance uses the camera's setting, or you can switch to Ambient so the film reacts to the real colour of the light. Highlights controls how blown highlights are recovered. Illuminant, Scene Light and Tint change the light source, and Lens Filter adds a warming or cooling filter. Scan Contrast works with the Scanner and LUT readouts.</li>
+        <li><strong>Halation</strong> is the glow around bright lights, made by light reflecting off the back of the film. Use Strength to turn it up or down.</li>
+        <li><strong>DIR Couplers</strong> are chemicals in colour film that sharpen fine edges and separate neighbouring colours. You can turn their effect on or off.</li>
+        <li><strong>Development</strong> has Push / Pull, which develops the film for longer or shorter to change its contrast and speed. Reciprocity models how film loses sensitivity in long exposures. It uses the photo's shutter speed unless you turn that off and set Shutter Time yourself.</li>
+        <li><strong>Grain</strong> has Grain Scale for the size of the grain, where 0 means none, and Crystal Seed for a different random pattern. The switch in the header only affects the preview. To export without grain, set Grain Scale to 0.</li>
+      </ul>
+
+  <h3 id="crop-and-tilt">Crop and tilt</h3>
+  <p>Press <kbd>R</kbd> or click Crop in the inspector to open crop mode. Pick an aspect ratio or enter a custom one, and press <kbd>X</kbd> to swap portrait and landscape on fixed ratios other than 1:1. You can turn in 90° steps, or drag outside the box to tilt up to 45°. For Tilt to Horizon, press <kbd>H</kbd>, drag the line along a horizon or vertical edge and press <kbd>Return</kbd> to level the photo.</p>
+  <p>Latent develops the whole frame first, so grain and halation do not change when you crop. Crops are non-destructive: you can change or reset them at any time. Press <kbd>Return</kbd> or <kbd>R</kbd> to apply a crop and <kbd>Esc</kbd> to cancel. Inside Tilt to Horizon, <kbd>Return</kbd> levels the photo and <kbd>Esc</kbd> goes back to the crop box.</p>
+
+  <h3 id="compare-and-border">Compare, zoom and white border</h3>
+  <p>Press <kbd>\</kbd> to switch to the unprocessed photo, or <kbd>⇧\</kbd> for a split view with a divider you can drag. Zoom with <kbd>⌘0</kbd> for Fit, <kbd>⌘1</kbd> for 100% or <kbd>⌘2</kbd> for 200%, or use trackpad pinch or the toolbar slider. Double-click the photo to return to Fit when the Grain Microscope is off.</p>
+  <p>Press <kbd>B</kbd> to put a white border around the photo so you can judge tones against white paper. The border is for viewing only and is never exported. Toggle the histogram with <kbd>⇧⌘H</kbd> and Render Info with <kbd>⌘I</kbd>.</p>
+
+  <h3 id="history">History</h3>
+  <p>Click History in the toolbar to see every edit on the open photo, then click any step to jump to it. Press <kbd>⌘Z</kbd> to undo and <kbd>⇧⌘Z</kbd> to redo. Dragging a slider records one step when you release the mouse.</p>
+
+  <h3 id="copy-paste">Copy and paste settings</h3>
+  <p>Press <kbd>⇧⌘C</kbd> to copy a photo's settings and <kbd>⇧⌘V</kbd> to paste them onto another photo. Pasting keeps each photo's own crop and crystal seed so every frame gets its own grain pattern. To copy the film look while keeping each photo's exposure and white balance, choose Darkroom &gt; Paste Without Exposure and White Balance or press <kbd>⌥⇧⌘V</kbd>. Press <kbd>⇧⌘R</kbd> or click Reset All to reset a photo to defaults.</p>
+
+  <h3 id="recipes">Recipes</h3>
+  <p>Choose File &gt; Save Darkroom Recipe… or press <kbd>⌥⌘S</kbd> to save the current film, readout and Darkroom settings as a reusable <code>.latentrecipe</code> file. Recipes appear under RECIPES at the end of the film strip. They do not save RAW white balance, highlight mode or crop. Right-click a recipe in the strip and choose Delete Recipe to remove it.</p>
+
+  <h3 id="develop">Develop</h3>
+  <p>While you edit, Latent shows a smaller preview with approximate grain so sliders stay responsive. Click Develop or press <kbd>⌘D</kbd> to render the photo at full resolution with every silver-halide crystal in place. That can take a while on large photos and dense films. Click Cancel in the toolbar to stop it and return to the preview.</p>
+
+  <h3 id="microscope">Grain microscope and 3D cutaway</h3>
+  <p>Press <kbd>M</kbd> to open the Grain Microscope, then click or drag on the photo to inspect the real dye clouds in colour film or metallic silver grains in black and white. Hold <kbd>Option</kbd> while dragging to pan a zoomed photo.</p>
+  <p>Click 3D in the microscope panel or 3D Cutaway in the toolbar to open the Emulsion Cutaway window. Drag to orbit a 3D slice of the film layers, or explode the layers apart. You can switch between the Latent AgX, Crystals + Dye and Developed stages, and click the camera button to save the view as a PNG.</p>
+
+  <h3 id="hdr-brackets">HDR bracket merging</h3>
+  <p>Choose File &gt; Merge HDR Brackets… or press <kbd>⇧⌘M</kbd>, then select two or more exposure-bracketed RAW, EXR or TIFF files of the same scene. Latent merges them into one high-dynamic-range frame without creating a new file on disk. Use a tripod and files of the same pixel size, because Latent does not align handheld frames.</p>
+</section>
+
+<section id="export">
+  <h2>Exporting</h2>
+
+  <h3 id="single-and-batch">Single and batch export</h3>
+  <p>In the Darkroom, press <kbd>⇧⌘E</kbd> or click Export to develop the open photo at full resolution and save it. On the Light Table, select photos and press <kbd>⇧⌘E</kbd>, or switch to the Export tab, to develop and save them all to a folder.</p>
+  <p>You can keep editing while a batch runs, and later edits do not change the running batch. If you click Develop during a batch, it runs as soon as the batch's current photo finishes.</p>
+
+  <h3 id="export-formats">Formats, sizes and colour spaces</h3>
+  <p>Both single and batch export write TIFF 16-bit, TIFF 32-bit float, PNG 16-bit or JPEG with a Quality slider. Save at Full size or set a Long edge up to 16,384 pixels. Latent never enlarges smaller photos. Pick Display P3 or sRGB for the colour space. For TIFF 32-bit float, those appear as Linear Display P3 and Linear sRGB. TIFF and PNG default to Display P3, and JPEG defaults to sRGB.</p>
+
+  <h3 id="two-versions">Two versions at once</h3>
+  <p>On the Export tab, turn on Second version to save two outputs from one develop, such as a full-size TIFF and a 2048 px JPEG in a subfolder. Give the two versions different formats or subfolders so their file names do not clash.</p>
+
+  <h3 id="export-metadata">Metadata</h3>
+  <p>Exported files keep capture details: camera, lens, ISO, shutter speed, aperture, focal length and capture date. GPS location is left out unless you turn on Include GPS location. Latent comments, flags, stars and camera serial numbers are never exported.</p>
+
+  <h3 id="existing-files">File names and existing files</h3>
+  <p>Exported files combine the photo name and film ID, like <code>DSC01234_portra_400.tiff</code>. If a batch finds files with those names already there, Latent asks whether to Keep Both, Replace or Skip. Keep Both adds <code>-2</code>, <code>-3</code> and so on. Replace never overwrites any original photo in your Latent catalog. If any photos fail, Latent lists each one with the reason so you can fix them and click Retry Failed, or Retry if the batch stopped.</p>
+</section>
+
+<section id="packs">
+  <h2>Film packs</h2>
+
+  <h3 id="built-in-film">What comes with Latent</h3>
+  <p>Latent ships with one built-in film, Liminal 640T, an invented tungsten colour film with its remjet removed. Tungsten films are made for warm indoor light and look cool in daylight. Remjet is a black carbon backing on cinema film. Without it, bright lights reflect off the back of the film and form a red-orange halo.</p>
+
+  <h3 id="getting-packs">Getting the Kodak Starter Pack</h3>
+  <p>The Kodak Starter Pack is a separate download on the Releases page, next to the app. It has four films: Vision3 500T, Portra 400, Ektachrome E100 and Tri-X 400. It also has two print papers, Vision 2383 and Endura Premier.</p>
+  <ol>
+    <li>Download the Kodak Starter Pack from <a href="https://github.com/TeoTzeShuen/latent/releases">Releases</a>.</li>
+    <li>Unzip the file.</li>
+    <li>Drag the <code>KodakStarterPack</code> folder onto the Latent window.</li>
+  </ol>
+
+  <h3 id="installing-addons">Installing packs and single add-ons</h3>
+  <p>Drag a pack folder or single add-on files onto the Latent window, choose Stock &gt; Import Add-on (Stock / Paper / LUT / Recipe)…, or press <kbd>⇧⌘I</kbd>. You can also open Stock &gt; Open Add-ons Folder, drop files into <code>Stocks</code>, <code>Papers</code>, <code>LUTs</code> or <code>Recipes</code>, and choose Stock &gt; Reload Add-ons.</p>
+  <p>In the Darkroom, importing a single add-on usually applies it to the open photo, while a folder only installs its files. If you re-import a film, paper or recipe with the same <code>id</code>, Latent replaces the installed copy. For a different <code>.cube</code> LUT whose name is already taken, Latent keeps both and numbers the new one, like <code>name_2.cube</code> or <code>name_3.cube</code>, so existing photos keep their look.</p>
+
+  <h3 id="addon-formats">Supported file types</h3>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Add-on</th>
+        <th scope="col">Extensions</th>
+        <th scope="col">What it adds</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Film stock</td>
+        <td><code>.latentstock</code>, <code>.json</code></td>
+        <td>A film: its colours, contrast, halation and grain.</td>
+      </tr>
+      <tr>
+        <td>Print paper</td>
+        <td><code>.latentpaper</code>, <code>.json</code></td>
+        <td>A print paper, for the look of an enlarger print.</td>
+      </tr>
+      <tr>
+        <td>3D LUT</td>
+        <td><code>.cube</code></td>
+        <td>A colour look applied after Latent scans the film. 1D LUTs are not supported.</td>
+      </tr>
+      <tr>
+        <td>Darkroom recipe</td>
+        <td><code>.latentrecipe</code>, <code>.json</code></td>
+        <td>A saved film, readout and Darkroom look. Excludes RAW white balance, highlight mode and crop.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="manage-stocks">Manage Stocks</h3>
+  <p>Choose Stock &gt; Manage Stocks… to turn off films you do not use and hide them from the film strip and film menu. Their files stay on disk, and photos that use them still render and export as before. At the top, pick the Default Film for unedited photos. You cannot turn off the default film until you choose another one. A red <code>Slow</code> tag marks films with dense grain that take longer to develop.</p>
+  <p>A film inspector on the right previews the selected film on your current photo, along with its grain, curves and notes about the film. Press and hold on the preview to compare any other film with the default. Click Inspector in the toolbar to hide or show the panel.</p>
+
+  <h3 id="rj-badge">The RJ badge</h3>
+  <p>A red RJ badge with a slash marks cinema films whose remjet backing was removed, such as Liminal 640T. It appears in the film strip, including on recipes that use those films, and in Manage Stocks. Searching for <code>RJ</code> or <code>remjet</code> in Manage Stocks finds them.</p>
+
+  <h3 id="custom-stocks">Making your own film stock</h3>
+  <p>Right-click any film in the film strip and choose Export as .latentstock Template…. Edit the saved JSON file in a text editor and drag it back onto Latent to install it. If you want to remove a stock you installed, right-click it in the film strip, choose Reveal in Finder, move the file out of the Add-ons folder and choose Stock &gt; Reload Add-ons.</p>
+
+  <h3 id="generate-packs">Generating more packs</h3>
+  <p>You can generate five extra packs with 69 films and print papers from MIT-licensed datasheets in <a href="https://github.com/JanLohse/spectral_film_lut">spectral_film_lut</a> using the script in the Latent repository. This needs Terminal, Python 3.10 or later, NumPy, <code>git</code> and internet access to download the datasheets:</p>
+  <pre><code>python3 scripts/generate_packs.py --out Packs/Generated</code></pre>
+  <p>It creates <code>ColorNegativePack</code>, <code>CinemaPack</code>, <code>MonochromePack</code> and <code>PrintPapersPack</code>, plus <code>RemjetRemovedPack</code> with five invented cinema films without remjet. Drag any generated pack folder onto Latent to install it.</p>
+</section>
+
+<section id="lightroom">
+  <h2>Lightroom Classic</h2>
+
+  <h3 id="lightroom-import">Reading flags and ratings on import</h3>
+  <p>When you add photos, Latent uses Spotlight to find Lightroom Classic <code>.lrcat</code> catalogs on your Mac, and also checks XMP sidecars and embedded XMP. If it finds Pick or Reject flags or 1 to 5 star ratings, it asks whether to bring them over. Latent only reads Lightroom's files and never changes them, even while Lightroom Classic is open. It skips edits, crops, colour labels, keywords and virtual copies.</p>
+
+  <h3 id="lightroom-settings">Defaults and re-reading later</h3>
+  <p>Open Settings with <kbd>⌘,</kbd> and set Lightroom flags and ratings to Ask, Always or Never. For photos already in Latent, select them and choose Photo &gt; Read Lightroom Flags and Ratings. You can also use the same command from the Light Table toolbar <code>…</code> menu: with several photos selected it reads your selection, and with zero or one selected it reads every photo currently in view. Re-reading only fills in flags and stars that are still empty in Latent.</p>
+</section>
+
+<section id="agents">
+  <h2>AI agents</h2>
+
+  <h3 id="agents-setup">Setup</h3>
+  <p>An AI agent can make a first pass over a shoot: inspect photos, flag and rate them, leave comments and choose films for you to review. Open Settings with <kbd>⌘,</kbd> and turn on Allow agents to use Latent, which is off by default. Keep Latent open and point your MCP client at <code>/Applications/Latent.app/Contents/MacOS/latent-mcp</code>. For Claude Code:</p>
+  <pre><code>claude mcp add --scope user latent -- /Applications/Latent.app/Contents/MacOS/latent-mcp</code></pre>
+  <p>Before starting a session, select photos on the Light Table and allow agent edits with <kbd>A</kbd>, the inspector's MCP card, or Photo &gt; Allow Agent Edits. Allowed photos show an amber sparkles badge.</p>
+
+  <h3 id="agents-permissions">What an agent can and cannot change</h3>
+  <p>An agent can view previews, zoom in to check focus and compare films. It can set or clear flags, rate with stars, clear its own comments, choose enabled films or recipes, adjust exposure, or return a photo to how it looked at the start of the session. Picks and rejects require a reason in the comment. It can only change photos you allowed.</p>
+  <p>An agent never changes comments you wrote. It cannot adjust crops or other Darkroom controls directly, and cannot add, remove or export photos. Agents also cannot run while the catalog is read-only, or while you are exporting, developing, cropping, adding photos or viewing a dialog.</p>
+
+  <h3 id="agents-privacy">Privacy and the window lock</h3>
+  <p>Latent sends photo names, capture details and rendered JPEG previews to the agent's model. It never sends original RAW files. While an agent works, the Latent window dims with an "In use by agent" message so your edits do not collide with it. Click Stop at any time to end the session and unlock the window. Idle sessions end automatically after 5 minutes.</p>
+
+  <h3 id="agents-review">Reviewing and undoing agent edits</h3>
+  <p>When an agent changes at least one photo, Latent puts the changed photos into a new roll named <code>Agent · &lt;date&gt;</code> for review. Once a session makes changes, all allowed photos close again automatically, and as long as agents stay enabled an Allow Again button lets you reopen them for another round.</p>
+  <p>On the Light Table, the Agent filter shows Agent can edit or Edited by agent photos, and Undo Agent Edits in the inspector's MCP card or the Photo menu reverts selected photos. That restores your version per photo while keeping any newer flags, stars or comments you set. Standard Undo with <kbd>⌘Z</kbd> on the Light Table also steps back through agent changes.</p>
+</section>
+
+<section id="shortcuts">
+  <h2>Keyboard shortcuts</h2>
+
+  <h3 id="shortcuts-navigation">Switching tabs and search</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>G</kbd></td><td>Go to the Light Table</td></tr>
+      <tr><td><kbd>D</kbd></td><td>Go to the Darkroom</td></tr>
+      <tr><td><kbd>⇧⌘E</kbd></td><td>On the Light Table, go to the Export tab. In the Darkroom, export the open photo.</td></tr>
+      <tr><td><kbd>Return</kbd></td><td>On the Light Table, open the photo in the Darkroom. In the search field, keep the search and go to the grid.</td></tr>
+      <tr><td><kbd>⌘F</kbd></td><td>Search the Light Table or Manage Stocks</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>In the search field, clear the search. In a comment, save it and leave the box.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="shortcuts-light-table">Light Table</h3>
+      <p>The flag and star keys also work in the Darkroom, except while cropping.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>P</kbd></td><td>Pick</td></tr>
+      <tr><td><kbd>X</kbd></td><td>Reject</td></tr>
+      <tr><td><kbd>U</kbd></td><td>Unflag</td></tr>
+      <tr><td><kbd>1</kbd> to <kbd>5</kbd></td><td>Rate 1 to 5 stars</td></tr>
+      <tr><td><kbd>0</kbd></td><td>Clear star rating</td></tr>
+      <tr><td><kbd>A</kbd></td><td>Toggle Allow Agent Edits when agents are enabled</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>Open or close Loupe</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>Remove from roll (inside a roll) or remove from Latent</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Move selection in grid</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Clear selection in grid</td></tr>
+      <tr><td><kbd>⇧</kbd>-click / <kbd>⌘</kbd>-click</td><td>Select a range / toggle one photo in selection</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="shortcuts-loupe">Loupe</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Space</kbd></td><td>Close Loupe and return to grid</td></tr>
+      <tr><td><kbd>\</kbd></td><td>Toggle photo without the film look</td></tr>
+      <tr><td><kbd>Z</kbd></td><td>Toggle 100% focus check (unprocessed RAW, drag to pan)</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>↑</kbd> / <kbd>→</kbd> <kbd>↓</kbd></td><td>Previous / next photo</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Exit zoom first, then close Loupe</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="shortcuts-darkroom">Darkroom</h3>
+  <p>Most of these are off while you crop.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>R</kbd></td><td>Open Crop &amp; Tilt</td></tr>
+      <tr><td><kbd>M</kbd></td><td>Show or hide Grain Microscope</td></tr>
+      <tr><td><kbd>\</kbd></td><td>Toggle Before / After</td></tr>
+      <tr><td><kbd>⇧\</kbd></td><td>Toggle Split Compare</td></tr>
+      <tr><td><kbd>B</kbd></td><td>Show or hide White Border</td></tr>
+      <tr><td><kbd>⌘D</kbd></td><td>Develop Full-Res (Crystal)</td></tr>
+      <tr><td><kbd>⌘0</kbd> / <kbd>⌘1</kbd> / <kbd>⌘2</kbd></td><td>Zoom to Fit / 100% / 200%</td></tr>
+      <tr><td>Pinch or <kbd>Option</kbd>-scroll</td><td>Zoom canvas (also mouse scroll wheel or <kbd>⌘</kbd>-scroll)</td></tr>
+      <tr><td><kbd>Option</kbd>-drag</td><td>Pan zoomed photo while Grain Microscope is on</td></tr>
+      <tr><td>Double-click canvas</td><td>Reset zoom to Fit (when Grain Microscope is off)</td></tr>
+      <tr><td>Double-click slider label</td><td>Reset that slider to its default</td></tr>
+      <tr><td>Double-click section header</td><td>Collapse or expand inspector section (except DIR Couplers)</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>↓</kbd> / <kbd>→</kbd> <kbd>↑</kbd></td><td>Nudge focused slider by one step</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="shortcuts-crop">Crop and tilt</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Return</kbd></td><td>Apply the crop. In Tilt to Horizon, level the photo.</td></tr>
+      <tr><td><kbd>R</kbd></td><td>Apply the crop</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Cancel the crop. In Tilt to Horizon, go back to the crop box.</td></tr>
+      <tr><td><kbd>H</kbd></td><td>Tilt to Horizon (from crop box)</td></tr>
+      <tr><td><kbd>X</kbd></td><td>Swap Portrait / Landscape on fixed ratios other than 1:1 (from crop box)</td></tr>
+      <tr><td><kbd>G</kbd></td><td>Switch to Light Table</td></tr>
+      <tr><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td><td>Undo / Redo crop step</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="shortcuts-editing">Editing and history</h3>
+  <p>Disabled on the Export tab.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td><td>Undo / Redo (Light Table action, Darkroom edit, crop step or text edit)</td></tr>
+      <tr><td><kbd>⇧⌘C</kbd></td><td>Copy Settings</td></tr>
+      <tr><td><kbd>⇧⌘V</kbd></td><td>Paste Settings (after copying settings)</td></tr>
+      <tr><td><kbd>⌥⇧⌘V</kbd></td><td>Paste Without Exposure and White Balance (after copying settings)</td></tr>
+      <tr><td><kbd>⇧⌘R</kbd></td><td>Reset Settings</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="shortcuts-files-panels">Files, panels and overlays</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>⌘O</kbd></td><td>Add Photos or Folder…</td></tr>
+      <tr><td><kbd>⇧⌘M</kbd></td><td>Merge HDR Brackets…</td></tr>
+      <tr><td><kbd>⇧⌘T</kbd></td><td>Load HDR Test Chart</td></tr>
+      <tr><td><kbd>⌥⌘S</kbd></td><td>Save Darkroom Recipe…</td></tr>
+      <tr><td><kbd>⇧⌘I</kbd></td><td>Import Add-on (Stock / Paper / LUT / Recipe)…</td></tr>
+      <tr><td><kbd>⌃⌘S</kbd></td><td>Show or hide Sidebar</td></tr>
+      <tr><td><kbd>⌃⌘I</kbd></td><td>Show or hide Inspector</td></tr>
+      <tr><td><kbd>⌥⌘F</kbd></td><td>Show or hide Film Strip</td></tr>
+      <tr><td><kbd>⇧⌘H</kbd></td><td>Show or hide Histogram</td></tr>
+      <tr><td><kbd>⌘I</kbd></td><td>Show or hide Render Info</td></tr>
+      <tr><td><kbd>⌘,</kbd></td><td>Open Settings…</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="shortcuts-stocks">Manage Stocks</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>⌘F</kbd></td><td>Focus search field</td></tr>
+      <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Move through films (after clicking a row)</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>Turn selected film on or off</td></tr>
+      <tr><td><kbd>⌘↩</kbd></td><td>Make selected film the Default Film</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="shortcuts-catalog-update">Catalog update screen</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Key</th><th scope="col">Action</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Return</kbd></td><td>Update Catalog</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Close Latent</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="troubleshooting">
+  <h2>Troubleshooting</h2>
+
+  <h3 id="blocked-app">macOS blocks Latent when you open it</h3>
+  <p>Open System Settings &gt; Privacy &amp; Security, scroll to the message about Latent and click Open Anyway. macOS stops the app on first launch because it is not notarised, meaning Apple has not checked it.</p>
+
+  <h3 id="missing-photo">A photo shows "File missing" or "Offline · Locate…"</h3>
+  <p>Plug in the external drive if the photo lives on one, and Latent reconnects it automatically. If you moved or renamed the file, right-click it and choose Locate…, then pick the file in its new folder. If other missing photos came from that same original folder and have matching filenames in the new folder, locating one reconnects them too. Files in the Trash also count as missing.</p>
+
+  <h3 id="unreadable-file">A photo shows "Can't be read" or nothing is added</h3>
+  <p>Check that the file is one of the <a href="#adding-photos">supported RAW, EXR or TIFF formats</a>. Adding a folder skips TIFF files on purpose, so drag TIFFs directly onto the window instead. If a supported file still shows "Can't be read", it may be damaged or use a camera format Latent cannot decode yet. For HDR bracket merges, every selected file must have the exact same pixel dimensions.</p>
+
+  <h3 id="missing-film">A photo's film, print paper or LUT is missing</h3>
+  <p>Import the missing add-on again, or put it back in the Add-ons folder and choose Stock &gt; Reload Add-ons. Until then, Latent shows a warning and renders a stand-in. Your photo keeps its saved look as long as you do not pick another film or readout. Batch exports skip photos with a missing add-on until it is installed again.</p>
+
+  <h3 id="addon-warning">An add-on warning appears in the inspector</h3>
+  <p>Choose Stock &gt; Open Add-ons Folder, fix or remove the file named in the warning, and choose Stock &gt; Reload Add-ons. Common causes are malformed JSON, a value outside Latent's limits, or a 1D <code>.cube</code> file instead of a 3D LUT.</p>
+
+  <h3 id="read-only-catalog">"Changes made here won't be saved"</h3>
+  <p>An amber banner stays across the top of the window whenever Latent cannot write to its catalog. If another copy of Latent is open, quit both and open one. If the catalog was saved by a newer version of Latent, open it in that newer version to save edits again. Otherwise, check disk space and permissions on <code>~/Library/Application Support/Latent/Catalog/</code>. AI agents also cannot run while the catalog is read-only.</p>
+
+  <h3 id="slow-develop">Develop takes a long time</h3>
+  <p>Develop simulates every silver-halide crystal at full resolution, whether you click it or press <kbd>⌘D</kbd>. That takes longer on large photos and on films marked <code>Slow</code> in Manage Stocks. If a batch export is running, Develop waits until the current batch photo finishes. Click Cancel in the toolbar to stop Develop and return to the preview.</p>
+
+  <h3 id="picture-too-large">A photo is too large to develop</h3>
+  <p>Downscale the image to 16,384 pixels or less on the longest side before adding it to Latent. Larger panoramas or stitched files exceed Latent's GPU limit.</p>
+
+  <h3 id="cancelled-export">An export was cancelled, stopped or failed</h3>
+  <p>Cancelling a single export leaves no partial file behind. Cancelling a batch keeps every photo that already finished. If a batch stopped because the destination folder disappeared, was not writable or ran out of space, fix the drive or folder and click Retry on the Export tab. For individual failed photos, fix the source files and click Retry Failed.</p>
+
+  <h3 id="agent-locked">The window is locked with "In use by agent"</h3>
+  <p>Wait for the AI agent to finish, or click Stop to end its session and unlock the window right away.</p>
+
+  <h3 id="slow-previews">Thumbnails are missing or switching photos is slow</h3>
+  <p>Choose Darkroom &gt; Build Missing Previews to build all missing Light Table thumbnails at once, or open Settings with <kbd>⌘,</kbd> and turn on Build previews for all new photos. If switching between photos in the Darkroom re-decodes them every time, raise the preview memory cache under Settings &gt; Performance. Setting it to 0 turns the cache off.</p>
+</section>
+
+<section id="physics">
+  <h2>How the simulation works</h2>
+  <p>You can read the optical, chemical and silver-halide crystal physics behind Latent in <a href="https://github.com/TeoTzeShuen/latent/blob/main/METHODOLOGY.md">METHODOLOGY.md</a> on GitHub. Known approximations and differences from shooting physical film are in <a href="https://github.com/TeoTzeShuen/latent/blob/main/LIMITATIONS.md">LIMITATIONS.md</a>.</p>
+</section>
+</div>
+</div>
+</main>
+<footer class="end">
+  <p>Something wrong or missing? <a href="https://github.com/TeoTzeShuen/latent/issues">Report it on GitHub</a>.</p>
+</footer>
+</body>
+</html>

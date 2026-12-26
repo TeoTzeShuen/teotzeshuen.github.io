@@ -1,0 +1,43 @@
+/* The guide and help pages: ordinary reading pages, on top of style.css. */
+html { scroll-padding-top: 24px; }
+body { font-size: clamp(17px, 15px + .25vw, 19px); line-height: 1.6; }
+.top, .page, .end { max-width: 1120px; margin: 0 auto; padding-inline: clamp(20px, 4.5vw, 64px); }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; padding-block: 24px; }
+.top .home { display: inline-flex; align-items: center; gap: .35em; font-size: 26px; font-weight: 500; letter-spacing: -.03em; text-decoration: none; }
+.top .home .logo { width: 1em; height: 1em; margin: 0; }
+.top ul { display: flex; flex-wrap: wrap; gap: 6px 22px; list-style: none; padding: 0; }
+.top [aria-current] { color: var(--paint); }
+
+.page { padding-block: 5vh 10vh; }
+.page h1 { display: block; margin: 0; font-size: clamp(42px, 6vw, 76px); line-height: 1; letter-spacing: -.045em; }
+.page h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.1; letter-spacing: -.03em; margin-top: 2.2em; }
+.page h3 { font-size: 1.15em; font-weight: 600; line-height: 1.3; margin-top: 2em; }
+.page :is(p, ul, ol, dl) { max-width: 66ch; margin-top: 1em; text-wrap: pretty; }
+.page :is(h2, h3) + * { margin-top: .7em; }
+.page :is(ul, ol) { padding-left: 1.35em; }
+.page li + li { margin-top: .45em; }
+.page kbd { font: inherit; font-size: .88em; padding: .1em .45em; border: 1px solid #23180f40; border-radius: 5px; white-space: nowrap; }
+.page code { font: .86em ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.page pre { max-width: 100%; margin-top: 1em; padding: 14px 16px; overflow-x: auto; border: 1px solid #23180f2e; border-radius: 8px; }
+.page pre code { overflow-wrap: normal; }
+.page table { margin-top: 1em; border-collapse: collapse; width: 100%; max-width: 760px; }
+.page :is(th, td) { padding: .5em 1.2em .5em 0; border-bottom: 1px solid #23180f24; text-align: left; vertical-align: top; }
+.page th { font-weight: 600; }
+.page figure { margin-top: 1.6em; }
+.page figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.page figcaption { margin-top: .6em; font-size: .9em; }
+
+/* A page with a list of its sections beside the text. */
+.with-toc { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 56px; align-items: start; }
+.toc { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; font-size: .92em; }
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.with-toc section + section { margin-top: 5em; }
+.with-toc section > h2:first-child { margin-top: 0; }
+.end { padding-block: 28px 40px; font-size: 15px; display: grid; gap: 8px; }
+
+@media (max-width: 860px) {
+  .with-toc { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .toc { position: static; max-height: none; }
+}
