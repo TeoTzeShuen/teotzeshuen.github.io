@@ -27,9 +27,10 @@ body { font-size: clamp(17px, 15px + .25vw, 19px); line-height: 1.6; }
 .page figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .page figcaption { margin-top: .6em; font-size: .9em; }
 
-/* A page with a list of its sections beside the text. */
-.with-toc { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 56px; align-items: start; }
-.toc { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; font-size: .92em; }
+/* A page with a list of its sections in the left margin, outside the line that the title and text share. */
+.has-toc { --toc: 210px; --toc-gap: 40px; }
+.with-toc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }
+.toc { font-size: .92em; }
 .toc ul { list-style: none; padding: 0; margin: 0; }
 .toc a { text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
@@ -37,7 +38,10 @@ body { font-size: clamp(17px, 15px + .25vw, 19px); line-height: 1.6; }
 .with-toc section > h2:first-child { margin-top: 0; }
 .end { padding-block: 28px 40px; font-size: 15px; display: grid; gap: 8px; }
 
-@media (max-width: 860px) {
-  .with-toc { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .toc { position: static; max-height: none; }
+@media (min-width: 861px) {
+  /* Where the margin is too narrow for the list, the whole page moves right to make room. */
+  .has-toc :is(.top, .page, .end) { padding-left: max(clamp(20px, 4.5vw, 64px), 24px + var(--toc) + var(--toc-gap) - max(0px, (100vw - 1120px) / 2)); }
+  .with-toc > * { grid-area: 1 / 1; }
+  .toc { position: sticky; top: 24px; width: var(--toc); margin-left: calc(-1 * (var(--toc) + var(--toc-gap))); max-height: calc(100vh - 48px); overflow-y: auto; }
+  .toc a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 }
