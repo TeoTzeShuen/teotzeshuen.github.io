@@ -182,12 +182,21 @@
   <h3 id="built-in-film">What comes with Latent</h3>
   <p>Latent ships with one built-in film, Liminal 640T, an invented tungsten colour film with its remjet removed. Tungsten films are made for warm indoor light and look cool in daylight. Remjet is a black carbon backing on cinema film. Without it, bright lights reflect off the back of the film and form a red-orange halo.</p>
 
-  <h3 id="getting-packs">Getting the Kodak Starter Pack</h3>
-  <p>The Kodak Starter Pack is a separate download on the Releases page, next to the app. It has four films: Vision3 500T, Portra 400, Ektachrome E100 and Tri-X 400. It also has two print papers, Vision 2383 and Endura Premier.</p>
+  <h3 id="getting-packs">Getting film packs</h3>
+  <p>Six packs are on the Releases page, next to the app, each as its own zip file. Start with the Kodak Starter Pack. It has four films: Vision3 500T, Portra 400, Ektachrome E100 and Tri-X 400. It also has two print papers, Vision 2383 and Endura Premier.</p>
+  <p>The other five are optional:</p>
+  <ul>
+    <li><code>ColorNegativePack</code> has 20 colour negative films.</li>
+    <li><code>CinemaPack</code> has 15 cinema films.</li>
+    <li><code>MonochromePack</code> has 11 black and white films.</li>
+    <li><code>PrintPapersPack</code> has 18 print papers.</li>
+    <li><code>RemjetRemovedPack</code> has five invented cinema films without remjet.</li>
+  </ul>
+  <p>To add a pack:</p>
   <ol>
-    <li>Download the Kodak Starter Pack from <a href="https://github.com/TeoTzeShuen/latent/releases">Releases</a>.</li>
+    <li>Download the pack's zip file from <a href="https://github.com/TeoTzeShuen/latent/releases">Releases</a>.</li>
     <li>Unzip the file.</li>
-    <li>Drag the <code>KodakStarterPack</code> folder onto the Latent window.</li>
+    <li>Drag the unzipped folder, such as <code>KodakStarterPack</code>, onto the Latent window.</li>
   </ol>
 
   <h3 id="installing-addons">Installing packs and single add-ons</h3>
@@ -239,8 +248,8 @@
   <h3 id="custom-stocks">Making your own film stock</h3>
   <p>Right-click any film in the film strip and choose Export as .latentstock Template…. Edit the saved JSON file in a text editor and drag it back onto Latent to install it. If you want to remove a stock you installed, right-click it in the film strip, choose Reveal in Finder, move the file out of the Add-ons folder and choose Stock &gt; Reload Add-ons.</p>
 
-  <h3 id="generate-packs">Generating more packs</h3>
-  <p>You can generate five extra packs with 69 films and print papers from MIT-licensed datasheets in <a href="https://github.com/JanLohse/spectral_film_lut">spectral_film_lut</a> using the script in the Latent repository. This needs Terminal, Python 3.10 or later, NumPy, <code>git</code> and internet access to download the datasheets:</p>
+  <h3 id="generate-packs">Generating the packs yourself</h3>
+  <p>The five optional packs are on the Releases page, so you only need this to build them yourself. A script in the Latent repository makes their 69 films and print papers from MIT-licensed datasheets in <a href="https://github.com/JanLohse/spectral_film_lut">spectral_film_lut</a>. It needs Terminal, Python 3.10 or later, NumPy, <code>git</code> and internet access to download the datasheets:</p>
   <pre><code>python3 scripts/generate_packs.py --out Packs/Generated</code></pre>
   <p>It creates <code>ColorNegativePack</code>, <code>CinemaPack</code>, <code>MonochromePack</code> and <code>PrintPapersPack</code>, plus <code>RemjetRemovedPack</code> with five invented cinema films without remjet. Drag any generated pack folder onto Latent to install it.</p>
 </section>
