@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="../touch-icon.jpg">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="demo.css">
 <style>
 .page figure { max-width: 760px; }
 </style>
@@ -38,9 +39,50 @@
 <h2>2. Add a photo on the Light Table</h2>
 <p>Latent starts on the Light Table, where you browse and pick photos. Drag a RAW file onto the window, click Add Photos… in the centre, or press <kbd>⌘O</kbd> to choose one. Your photo stays where it is on disk. Latent only remembers where to find it.</p>
 <p>The photo appears as a thumbnail on the Light Table. If you drag a folder onto the window, Latent adds the RAW files inside it.</p>
-<figure>
-  <img src="img/light-table.webp" width="1460" height="920" alt="The Light Table window with one coastal photo thumbnail selected, the sidebar on the left, the film strip at the bottom and photo details on the right.">
-  <figcaption>The Light Table after adding a RAW photo.</figcaption>
+<figure class="demo s2">
+  <div class="stage" role="img" aria-label="A RAW file named coastal.dng is dragged from a Finder window onto the empty Light Table. The window shows a dashed amber outline, and after the drop the photo appears as a selected thumbnail.">
+    <div class="scene" aria-hidden="true"><div class="all">
+      <div class="app">
+        <div class="side">
+          <div class="dot" style="left:1.5em;background:#ff5f57"></div><div class="dot" style="left:3.3em;background:#febc2e"></div><div class="dot" style="left:5.1em;background:#28c840"></div>
+          <span style="left:1.1em;top:4.05em;opacity:.5;font-weight:600;font-size:1.1em">Library</span>
+          <div class="row"><span style="left:.8em;top:.4em;font-weight:600">All Photos</span><span class="one" style="right:.8em;top:.4em">1</span></div>
+          <span style="left:1.25em;top:8.3em;opacity:.75">Last Import</span>
+        </div>
+        <div class="bar">
+          <div class="tabs"><b class="on" data-t="Light Table"></b><b data-t="Darkroom"></b><b data-t="Export"></b></div>
+          <span style="left:21.6em;top:.5em;font-weight:600">All Photos</span>
+          <span class="zero" style="left:23.55em;top:2.05em;font-size:1.1em;opacity:.65">0 photos</span><span class="one" style="left:23.55em;top:2.05em;font-size:1.1em">1 photo</span>
+        </div>
+        <div class="pane">
+          <div class="empty">
+            <svg class="dash"><rect x="1" y="1" width="99.4%" height="99%" rx="14" stroke-dasharray="7 6"/></svg>
+            <svg viewBox="0 0 24 24" style="left:50%;margin-left:-1.7em;top:2.6em;width:3.4em;height:3.4em;color:#8a8a8e"><path d="M7 2h10M5 5h14"/><rect x="3" y="8" width="18" height="14" rx="2"/><path d="M7 8v14M17 8v14M7 15h10M3 12.6h4M3 17.4h4M17 12.6h4M17 17.4h4"/></svg>
+            <span class="mid" style="top:4.5em;font-size:1.5em;font-weight:600">Drop RAW files or a folder here</span>
+            <span class="mid" style="top:8.6em;opacity:.75;font-size:1.13em">Photos stay where they are. Latent only remembers their location.</span>
+            <div class="button"><span class="mid" style="top:.35em">Add Photos…</span></div>
+          </div>
+          <div class="grid">
+            <div class="filter"><span style="left:1.1em;top:.7em">Picks</span><span style="left:5.4em;top:.7em">Unflagged</span><span style="left:12.3em;top:.7em">Rejects</span><span style="left:18em;top:.55em;letter-spacing:.2em;opacity:.45;font-size:1.3em">★★★★★</span></div>
+            <div class="day"><span style="left:1em;top:.5em;font-weight:600">10 July 2025</span><span style="left:8.6em;top:.5em;opacity:.65">1 photo</span></div>
+            <div class="cell"><span style="left:.6em;top:12.6em">coastal.dng</span></div>
+          </div>
+          <div class="drop">
+            <svg class="dash"><rect x="1" y="1" width="99.6%" height="99.4%" rx="11" stroke-width="2" stroke-dasharray="8 6"/></svg>
+            <div class="pill"><span class="mid" style="top:.62em;font-weight:600">Drop RAW files, folders or add-ons</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="finder">
+        <div class="head"><div class="dot" style="left:1.2em;top:1.25em;background:#ff5f57"></div><div class="dot" style="left:2.9em;top:1.25em;background:#febc2e"></div><div class="dot" style="left:4.6em;top:1.25em;background:#28c840"></div><span style="left:5.8em;top:.75em;font-weight:600">photos</span></div>
+        <div class="file"><img src="img/coastal.webp" alt=""></div>
+        <div class="name"><span class="mid" style="top:.22em">coastal.dng</span></div>
+      </div>
+      <img class="ghost" src="img/coastal.webp" alt="">
+      <div class="pointer"><svg viewBox="0 0 22 29"><path d="M3 2v20.5l5-4.7 3.2 7.6 3.7-1.6-3.2-7.4h6.8z" fill="#000" stroke="#fff" stroke-width="1.8"/></svg><div class="plus"></div></div>
+    </div></div>
+  </div>
+  <figcaption><span>Drag a RAW file from Finder onto the Light Table.</span><label class="hold"><input type="checkbox" aria-label="Pause animation"></label></figcaption>
 </figure>
 <p>Latent opens RAW files from most cameras. JPEG, PNG and HEIC files don’t open, because the film needs the unprocessed light a RAW file holds. <a href="../help/#light-table">Light Table in Help</a> lists the supported files.</p>
 </section>
@@ -48,9 +90,44 @@
 <section id="darkroom">
 <h2>3. Open it in the Darkroom</h2>
 <p>Double-click the photo on the Light Table to open it in the Darkroom, or select it and press <kbd>D</kbd> or <kbd>Return</kbd>. Latent switches to the Darkroom tab and decodes the RAW file into a preview with the default film applied.</p>
-<figure>
-  <img src="img/darkroom.webp" width="1460" height="920" loading="lazy" alt="The Darkroom window showing the coastal sunset photo on Liminal 640T film, with the film strip at the bottom, adjustment controls in the right panel and the Develop button at top right.">
-  <figcaption>The photo open in the Darkroom with the default film applied.</figcaption>
+<figure class="demo s3">
+  <div class="stage" role="img" aria-label="The photo on the Light Table is double-clicked. The Darkroom tab is selected, the photo grows to fill the window, and the film strip with Liminal 640T appears below it.">
+    <div class="scene" aria-hidden="true"><div class="all">
+      <div class="app dk">
+        <div class="lt">
+          <div class="filter"><span style="left:1.1em;top:.7em">Picks</span><span style="left:5.4em;top:.7em">Unflagged</span><span style="left:12.3em;top:.7em">Rejects</span><span style="left:18em;top:.55em;letter-spacing:.2em;opacity:.45;font-size:1.3em">★★★★★</span></div>
+          <div class="day"><span style="left:1em;top:.5em;font-weight:600">10 July 2025</span><span style="left:8.6em;top:.5em;opacity:.65">1 photo</span></div>
+          <div class="cell"><span style="left:.6em;top:12.6em">coastal.dng</span></div>
+        </div>
+        <div class="canvas"></div>
+        <div class="bar">
+          <div class="tabs"><div class="bubble"></div><b class="from" data-t="Light Table"></b><b class="to" data-t="Darkroom"></b><b data-t="Export"></b></div>
+        </div>
+        <div class="side">
+          <span style="left:1.1em;top:4.05em;opacity:.5;font-weight:600;font-size:1.1em">Library</span>
+          <div class="row"><span style="left:.8em;top:.4em;font-weight:600">All Photos</span><span style="right:.8em;top:.4em">1</span></div>
+          <span style="left:1.25em;top:8.3em;opacity:.75">Last Import</span>
+        </div>
+        <div class="dot" style="left:1.5em;background:#ff5f57"></div><div class="dot" style="left:3.3em;background:#febc2e"></div><div class="dot" style="left:5.1em;background:#28c840"></div>
+        <div class="list"><span style="left:0;top:0;font-weight:600">All Photos</span><span style="left:0;top:1.75em;font-size:1.1em">1 photo</span></div>
+        <div class="tools">
+          <div class="title"><span>coastal.dng</span><span>4,032 × 3,024</span></div>
+          <div class="tool export"><svg viewBox="0 0 18 20"><path d="M5.5 7H3.5v11.5h11V7h-2M9 13V1.5M5.6 4.8 9 1.4l3.4 3.4"/></svg></div>
+          <div class="tool develop"><svg viewBox="0 0 18 18"><path d="M7.5 3.5Q8.4 9.6 14.5 10.5Q8.4 11.4 7.5 17.5Q6.6 11.4.5 10.5Q6.6 9.6 7.5 3.5ZM14 0Q14.5 3 17.5 3.5Q14.5 4 14 7Q13.5 4 10.5 3.5Q13.5 3 14 0Z"/></svg><span>Develop</span></div>
+        </div>
+        <div class="fly"><img src="img/coastal.webp" alt="" loading="lazy"><img class="film-look" src="img/liminal_640t-ev0.webp" alt="" loading="lazy"></div>
+        <div class="note decoding"><b class="spin"></b><span>Decoding linear RAW…</span></div>
+        <div class="strip">
+          <div class="grp" style="left:.7em">
+            <div class="tag" style="background:#59a8e0"><span>CINE</span></div>
+            <div class="film last" style="left:2.3em"><img src="img/thumb-liminal_640t-ev0.webp" alt="" loading="lazy"><div class="shade"></div><span>Liminal 640T</span><span>(Vision3 500T)</span><svg class="rj" viewBox="0 0 20 16"><rect x=".4" y=".4" width="19.2" height="15.2" rx="4.6" style="fill:#db2621;stroke:#0008;stroke-width:.7"/><path d="M5.2 11.4V4.8h2.5a1.85 1.85 0 0 1 0 3.7H5.2M7.7 8.6l1.9 2.8M14.9 4.8v4.6a2 2 0 0 1-3.6 1.1" style="stroke:#fff;stroke-width:1.5;stroke-linecap:butt"/><path d="M1.2 14.9 18.8 1.1" style="stroke:#db2621;stroke-width:2.6"/><path d="M1.2 14.9 18.8 1.1" style="stroke:#fff;stroke-width:1.1"/></svg><div class="sel"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="pointer"><svg viewBox="0 0 22 29"><path d="M3 2v20.5l5-4.7 3.2 7.6 3.7-1.6-3.2-7.4h6.8z" fill="#000" stroke="#fff" stroke-width="1.8"/></svg></div>
+    </div></div>
+  </div>
+  <figcaption><span>Double-click the photo to open it in the Darkroom.</span><label class="hold"><input type="checkbox" aria-label="Pause animation"></label></figcaption>
 </figure>
 </section>
 
@@ -59,15 +136,106 @@
 <p>The film strip runs along the bottom of the Darkroom, and <kbd>⌥⌘F</kbd> hides or shows it. You can also pick a film from the menu at the top of the right panel.</p>
 <p>A new install has one film, Liminal 640T. It is an invented colour film made for warm indoor light, and bright lights on it get a red-orange glow.</p>
 <p>Other films come in packs. The Kodak Starter Pack is on the <a href="https://github.com/TeoTzeShuen/latent/releases">Releases page</a>, next to the app, and <a href="../help/#packs">Film packs in Help</a> has the details. Unzip it and drag the folder onto the window to add its films to the strip, then click one to use it on your photo.</p>
+<figure class="demo s4">
+  <div class="stage" role="img" aria-label="The KodakStarterPack folder is dragged from Finder onto the Darkroom window and the film strip fills with five films. Clicking Kodak Portra 400 and then Kodak Tri-X 400 changes the photo to that film.">
+    <div class="scene" aria-hidden="true"><div class="all">
+      <div class="app dk">
+        <div class="bar">
+          <div class="tabs"><b data-t="Light Table"></b><b class="on" data-t="Darkroom"></b><b data-t="Export"></b></div>
+          <div class="title"><span>coastal.dng</span><span>4,032 × 3,024</span></div>
+          <div class="tool export"><svg viewBox="0 0 18 20"><path d="M5.5 7H3.5v11.5h11V7h-2M9 13V1.5M5.6 4.8 9 1.4l3.4 3.4"/></svg></div>
+          <div class="tool develop"><svg viewBox="0 0 18 18"><path d="M7.5 3.5Q8.4 9.6 14.5 10.5Q8.4 11.4 7.5 17.5Q6.6 11.4.5 10.5Q6.6 9.6 7.5 3.5ZM14 0Q14.5 3 17.5 3.5Q14.5 4 14 7Q13.5 4 10.5 3.5Q13.5 3 14 0Z"/></svg><span>Develop</span></div>
+        </div>
+        <div class="dot" style="left:1.5em;background:#ff5f57"></div><div class="dot" style="left:3.3em;background:#febc2e"></div><div class="dot" style="left:5.1em;background:#28c840"></div>
+        <div class="canvas"><div class="photo"><img src="img/liminal_640t-ev0.webp" alt="" loading="lazy"><img class="to-portra" src="img/portra_400-ev0.webp" alt="" loading="lazy"><img class="to-trix" src="img/trix_400-ev0.webp" alt="" loading="lazy"></div></div>
+        <div class="note"><span>Imported 4 stock(s), 2 paper(s).</span><i></i></div>
+        <div class="strip">
+          <div class="films">
+            <div class="grp bw" style="left:0.7em">
+              <div class="tag" style="background:#f2f2f2"><span>BW</span></div>
+              <div class="film last trix" style="left:2.3em"><img src="img/thumb-trix_400-ev0.webp" alt="" loading="lazy"><div class="shade"></div><span>Kodak Tri-X 400</span><span>(D-76…(Starter)</span><div class="sel"></div></div>
+            </div>
+            <div class="grp cn" style="left:12.65em">
+              <div class="tag" style="background:#e8823b"><span>CN</span></div>
+              <div class="film last portra" style="left:2.3em"><img src="img/thumb-portra_400-ev0.webp" alt="" loading="lazy"><div class="shade"></div><span>Kodak Portra 400</span><span>(Starter)</span><div class="sel"></div></div>
+            </div>
+            <div class="grp cine" style="left:24.6em">
+              <div class="tag" style="background:#59a8e0"><span>CINE</span></div>
+              <div class="film liminal" style="left:2.3em"><img src="img/thumb-liminal_640t-ev0.webp" alt="" loading="lazy"><div class="shade"></div><span>Liminal 640T</span><span>(Vision3 500T)</span><svg class="rj" viewBox="0 0 20 16"><rect x=".4" y=".4" width="19.2" height="15.2" rx="4.6" style="fill:#db2621;stroke:#0008;stroke-width:.7"/><path d="M5.2 11.4V4.8h2.5a1.85 1.85 0 0 1 0 3.7H5.2M7.7 8.6l1.9 2.8M14.9 4.8v4.6a2 2 0 0 1-3.6 1.1" style="stroke:#fff;stroke-width:1.5;stroke-linecap:butt"/><path d="M1.2 14.9 18.8 1.1" style="stroke:#db2621;stroke-width:2.6"/><path d="M1.2 14.9 18.8 1.1" style="stroke:#fff;stroke-width:1.1"/></svg><div class="sel"></div></div>
+              <div class="film last v3" style="left:11.3em"><img src="img/thumb-vision3_500t-ev0.webp" alt="" loading="lazy"><div class="shade"></div><span>Kodak Vision3 500T</span><span>(5219) (Starter)</span><div class="sel"></div></div>
+            </div>
+            <div class="grp e6" style="left:45.55em">
+              <div class="tag" style="background:#a6db59"><span>E-6</span></div>
+              <div class="film last e100" style="left:2.3em"><img src="img/thumb-ektachrome_e100-ev0.webp" alt="" loading="lazy"><div class="shade"></div><span>Kodak Ektachrome</span><span>E100 (Starter)</span><div class="sel"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="drop">
+          <svg class="dash"><rect x="1" y="1" width="99.6%" height="99.2%" rx="11" stroke-width="2" stroke-dasharray="8 6"/></svg>
+          <div class="pill"><span class="mid" style="top:.62em;font-weight:600">Drop RAW files, folders or add-ons</span></div>
+        </div>
+      </div>
+      <div class="finder">
+        <div class="head"><div class="dot" style="left:1.2em;top:1.25em;background:#ff5f57"></div><div class="dot" style="left:2.9em;top:1.25em;background:#febc2e"></div><div class="dot" style="left:4.6em;top:1.25em;background:#28c840"></div><span style="left:5.8em;top:.75em;font-weight:600">Downloads</span></div>
+        <div class="file"><svg viewBox="0 0 74 59"><path d="M2 8a6 6 0 0 1 6-6h17c3 0 4 .8 6 2.8s3 3.2 6 3.2h29a6 6 0 0 1 6 6v36H2z" style="fill:#3f9bdc;stroke:none"/><rect x="2" y="14" width="70" height="43" rx="5.5" style="fill:#69bdf2;stroke:none"/><path d="M2.5 19h69" style="stroke:#ffffff73;stroke-width:1"/></svg></div>
+        <div class="name"><span class="mid" style="top:.22em">KodakStarterPack</span></div>
+      </div>
+      <div class="ghost"><svg viewBox="0 0 74 59"><path d="M2 8a6 6 0 0 1 6-6h17c3 0 4 .8 6 2.8s3 3.2 6 3.2h29a6 6 0 0 1 6 6v36H2z" style="fill:#3f9bdc;stroke:none"/><rect x="2" y="14" width="70" height="43" rx="5.5" style="fill:#69bdf2;stroke:none"/><path d="M2.5 19h69" style="stroke:#ffffff73;stroke-width:1"/></svg></div>
+      <div class="pointer"><svg viewBox="0 0 22 29"><path d="M3 2v20.5l5-4.7 3.2 7.6 3.7-1.6-3.2-7.4h6.8z" fill="#000" stroke="#fff" stroke-width="1.8"/></svg><div class="plus"></div></div>
+    </div></div>
+  </div>
+  <figcaption><span>Drag the pack folder onto the window, then click a film to use it.</span><label class="hold"><input type="checkbox" aria-label="Pause animation"></label></figcaption>
+</figure>
 </section>
 
 <section id="adjust">
 <h2>5. Adjust exposure and compare</h2>
 <p>In Exposure &amp; Light in the right panel, drag Exposure to make the photo brighter or darker. Each full step, +1 or −1 EV, doubles or halves the light. Scan Contrast in the same section makes the photo softer or stronger. Press <kbd>⌘Z</kbd> to undo a change.</p>
 <p>To switch between your edit and the unprocessed scan, press <kbd>\</kbd> or click the Before icon in the top toolbar. For a side-by-side view with a vertical divider you can drag, press <kbd>⇧\</kbd> or click the Split icon. Press either key again to go back to your edit.</p>
-<figure>
-  <img src="img/compare.webp" width="1460" height="920" loading="lazy" alt="Split Compare in the Darkroom with the unprocessed scan on the left, the Liminal 640T film look on the right, and Exposure set to +0.50 EV and Scan Contrast to 1.12 in the right panel.">
-  <figcaption>Split Compare showing the unprocessed scan on the left and the edited film look on the right.</figcaption>
+<figure class="demo s5">
+  <div class="stage" role="img" aria-label="The Exposure slider is dragged from 0 to plus 1 EV and the photo gets brighter. The Split button is clicked, and the divider between the unprocessed scan and the film is dragged left and right.">
+    <div class="scene" aria-hidden="true"><div class="all">
+      <div class="app dk">
+        <div class="bar">
+          <div class="tabs"><b data-t="Light Table"></b><b class="on" data-t="Darkroom"></b><b data-t="Export"></b></div>
+          <div class="tool cmp">
+            <div class="before"><svg viewBox="0 0 20 16"><rect x="1.5" y="2" width="17" height="12" rx="2.5"/><path d="M4 2h6v12H4a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 4 2Z" style="fill:currentColor"/></svg></div>
+            <div class="splitb"><svg viewBox="0 0 20 16"><rect x="1.5" y="2" width="17" height="12" rx="2.5"/><path d="M10 2v12"/></svg></div>
+          </div>
+          <div class="title"><span>coastal.dng</span><span>4,032 × 3,024</span></div>
+          <div class="tool export"><svg viewBox="0 0 18 20"><path d="M5.5 7H3.5v11.5h11V7h-2M9 13V1.5M5.6 4.8 9 1.4l3.4 3.4"/></svg></div>
+          <div class="tool develop"><svg viewBox="0 0 18 18"><path d="M7.5 3.5Q8.4 9.6 14.5 10.5Q8.4 11.4 7.5 17.5Q6.6 11.4.5 10.5Q6.6 9.6 7.5 3.5ZM14 0Q14.5 3 17.5 3.5Q14.5 4 14 7Q13.5 4 10.5 3.5Q13.5 3 14 0Z"/></svg><span>Develop</span></div>
+        </div>
+        <div class="dot" style="left:1.5em;background:#ff5f57"></div><div class="dot" style="left:3.3em;background:#febc2e"></div><div class="dot" style="left:5.1em;background:#28c840"></div>
+        <div class="canvas"><div class="photo">
+          <img src="img/liminal_640t-ev0.webp" alt="" loading="lazy">
+          <img class="ev ev1" src="img/liminal_640t-ev25.webp" alt="" loading="lazy">
+          <img class="ev ev2" src="img/liminal_640t-ev50.webp" alt="" loading="lazy">
+          <img class="ev ev3" src="img/liminal_640t-ev75.webp" alt="" loading="lazy">
+          <img class="ev ev4" src="img/liminal_640t-ev100.webp" alt="" loading="lazy">
+          <img class="scan" src="img/scan-ev100.webp" alt="" loading="lazy">
+          <div class="line"></div>
+        </div></div>
+        <div class="panel">
+          <div class="film-row"><div class="chip"><span class="mid" style="top:.12em">CINE</span></div><span class="fname">Liminal 640T (V…</span><span class="iso">ISO 640</span><svg class="updown" viewBox="0 0 10 14"><path d="M2 5l3-3 3 3M2 9l3 3 3-3"/></svg></div>
+          <div class="card">
+            <span class="head">Exposure &amp; Light</span><svg class="reset" viewBox="0 0 16 16"><path d="M3.2 5.5A5.5 5.5 0 1 1 2.6 9.6M3 1.8v4h4"/></svg><svg class="chev" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>
+            <span class="lab" style="top:3.35em">Exposure</span>
+            <span class="val v0">+0.00 EV</span><span class="val v1">+0.25 EV</span><span class="val v2">+0.50 EV</span><span class="val v3">+0.75 EV</span><span class="val v4">+1.00 EV</span>
+            <div class="track exposure" style="top:6em"></div><div class="knob ek" style="left:8.6em;top:5.55em"></div>
+            <span class="lab" style="top:7.17em">White Balance</span>
+            <div class="segs"><div class="seg on"><span class="mid">Camera</span></div><div class="seg"><span class="mid">Ambient</span></div></div>
+            <span class="lab" style="top:9.71em">Highlights</span>
+            <div class="menu"><span>Reconstruct</span><svg class="updown" viewBox="0 0 10 14"><path d="M2 5l3-3 3 3M2 9l3 3 3-3"/></svg></div>
+            <span class="lab" style="top:12.26em">Scan Contrast</span><span class="val" style="top:12.26em">1.00</span>
+            <div class="track" style="top:16em"></div><div class="knob" style="left:7.66em;top:15.55em"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pointer"><svg viewBox="0 0 22 29"><path d="M3 2v20.5l5-4.7 3.2 7.6 3.7-1.6-3.2-7.4h6.8z" fill="#000" stroke="#fff" stroke-width="1.8"/></svg></div>
+    </div></div>
+  </div>
+  <figcaption><span>Drag Exposure, then click Split to compare with the unprocessed scan.</span><label class="hold"><input type="checkbox" aria-label="Pause animation"></label></figcaption>
 </figure>
 <p>See <a href="../help/#darkroom">Darkroom in Help</a> for the rest of the controls, including white balance, halation and cropping.</p>
 </section>
@@ -77,15 +245,77 @@
 <p>While you move sliders, Latent renders a smaller preview, up to 1400 pixels on the long edge, with a fast approximation of grain so edits stay smooth.</p>
 <p>Click Develop at the top right or press <kbd>⌘D</kbd>. Latent decodes the full RAW file and simulates every silver halide crystal at full resolution. These crystals are the light-sensitive grains in real film. Developing takes a few seconds on a standard photo, and longer on a large one.</p>
 <p>Press <kbd>⌘1</kbd> to zoom to 100% and inspect the real grain, then <kbd>⌘0</kbd> to fit the photo to the window again. If you move a film slider afterwards, Latent drops back to the preview until you develop again. Cropping keeps the developed image.</p>
-<figure>
-  <img src="img/develop.webp" width="1460" height="920" loading="lazy" alt="The developed coastal photo zoomed to 100% in the Darkroom, showing fine colour film grain across the clouds and trees, with a notice at the bottom reading Developed 4032×3024 (10.27B crystals) in 2.35 s.">
-  <figcaption>The developed photo at 100% zoom with full crystal grain.</figcaption>
+<figure class="demo s6">
+  <div class="stage" role="img" aria-label="The Develop button is clicked and a progress bar runs while the photo is developed. The keys Command and 1 are pressed, and the photo zooms to 100% to show the film grain.">
+    <div class="scene" aria-hidden="true"><div class="all">
+      <div class="app dk">
+        <div class="bar">
+          <div class="tabs"><b data-t="Light Table"></b><b class="on" data-t="Darkroom"></b><b data-t="Export"></b></div>
+          <div class="title"><span>coastal.dng</span><span>4,032 × 3,024</span></div>
+          <div class="tool export"><svg viewBox="0 0 18 20"><path d="M5.5 7H3.5v11.5h11V7h-2M9 13V1.5M5.6 4.8 9 1.4l3.4 3.4"/></svg></div>
+          <div class="tool develop"><svg viewBox="0 0 18 18"><path d="M7.5 3.5Q8.4 9.6 14.5 10.5Q8.4 11.4 7.5 17.5Q6.6 11.4.5 10.5Q6.6 9.6 7.5 3.5ZM14 0Q14.5 3 17.5 3.5Q14.5 4 14 7Q13.5 4 10.5 3.5Q13.5 3 14 0Z"/></svg><span>Develop</span></div>
+          <div class="tool cancel"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg><span>Cancel</span></div>
+        </div>
+        <div class="dot" style="left:1.5em;background:#ff5f57"></div><div class="dot" style="left:3.3em;background:#febc2e"></div><div class="dot" style="left:5.1em;background:#28c840"></div>
+        <div class="canvas"><div class="zoom">
+          <img src="img/liminal_640t-ev100.webp" alt="" loading="lazy">
+          <img class="developed" src="img/developed-ev100.webp" alt="" loading="lazy">
+          <img class="crop" src="img/developed-ev100-crop.webp" alt="" loading="lazy">
+        </div></div>
+        <div class="note progress">
+          <span>Developing silver halide crystals…</span>
+          <div class="pbar"><div class="fill"></div></div>
+          <div class="pct"><span class="p1">12%</span><span class="p2">38%</span><span class="p3">67%</span><span class="p4">91%</span></div>
+          <i></i>
+        </div>
+        <div class="note done"><span>Developed 4032×3024 (10.27B crystals) in 2.35 s</span><i></i></div>
+      </div>
+      <div class="keys"><kbd class="cmd"><span class="mid">⌘</span></kbd><kbd class="one"><span class="mid">1</span></kbd></div>
+      <div class="pointer"><svg viewBox="0 0 22 29"><path d="M3 2v20.5l5-4.7 3.2 7.6 3.7-1.6-3.2-7.4h6.8z" fill="#000" stroke="#fff" stroke-width="1.8"/></svg></div>
+    </div></div>
+  </div>
+  <figcaption><span>Click Develop, then press ⌘1 to see the grain at 100%.</span><label class="hold"><input type="checkbox" aria-label="Pause animation"></label></figcaption>
 </figure>
 </section>
 
 <section id="export">
 <h2>7. Export</h2>
 <p>Click the Export icon in the toolbar, press <kbd>⇧⌘E</kbd>, or choose File &gt; Export Image…, then pick where to save the file. The format defaults to TIFF, which suits further editing, or you can switch to JPEG for a smaller file to share. Latent leaves out the photo’s location unless you tick Include GPS location.</p>
+<figure class="demo s7">
+  <div class="stage" role="img" aria-label="The Export button opens a save dialog. The format is changed from TIFF 16-bit to JPEG and Save is clicked, after which a notice says the file was exported.">
+    <div class="scene" aria-hidden="true"><div class="all">
+      <div class="app dk">
+        <div class="bar">
+          <div class="tabs"><b data-t="Light Table"></b><b class="on" data-t="Darkroom"></b><b data-t="Export"></b></div>
+          <div class="title"><span>coastal.dng</span><span>4,032 × 3,024</span></div>
+          <div class="tool export"><svg viewBox="0 0 18 20"><path d="M5.5 7H3.5v11.5h11V7h-2M9 13V1.5M5.6 4.8 9 1.4l3.4 3.4"/></svg></div>
+          <div class="tool develop"><svg viewBox="0 0 18 18"><path d="M7.5 3.5Q8.4 9.6 14.5 10.5Q8.4 11.4 7.5 17.5Q6.6 11.4.5 10.5Q6.6 9.6 7.5 3.5ZM14 0Q14.5 3 17.5 3.5Q14.5 4 14 7Q13.5 4 10.5 3.5Q13.5 3 14 0Z"/></svg><span>Develop</span></div>
+        </div>
+        <div class="dot" style="left:1.5em;background:#ff5f57"></div><div class="dot" style="left:3.3em;background:#febc2e"></div><div class="dot" style="left:5.1em;background:#28c840"></div>
+        <div class="canvas"><div class="photo"><img src="img/developed-ev100.webp" alt="" loading="lazy"></div></div>
+        <div class="note"><span>Exported coastal_liminal_640t.jpeg</span><i></i></div>
+        <div class="dlg">
+          <span class="lab" style="top:1.27em">Save As:</span><div class="field"><span class="old">coastal_liminal_640t.tiff</span><span class="new">coastal_liminal_640t.jpeg</span></div>
+          <span class="lab" style="top:3.6em">Where:</span><div class="menu where"><span>Pictures</span><svg class="updown" viewBox="0 0 10 14"><path d="M2 5l3-3 3 3M2 9l3 3 3-3"/></svg></div>
+          <div class="rule"></div>
+          <span class="lab" style="top:7.1em">Format:</span><div class="menu format"><span class="old">TIFF 16-bit</span><span class="new">JPEG</span><svg class="updown" viewBox="0 0 10 14"><path d="M2 5l3-3 3 3M2 9l3 3 3-3"/></svg></div>
+          <span class="lab" style="top:9.43em">Quality:</span><div class="quality"><div class="track"></div><div class="knob"></div><span>90</span></div>
+          <span class="lab" style="top:11.77em">Size:</span><div class="menu size"><span>Full size</span><svg class="updown" viewBox="0 0 10 14"><path d="M2 5l3-3 3 3M2 9l3 3 3-3"/></svg></div><div class="px"><div class="num"><span>2048</span></div><span>px</span></div>
+          <span class="lab" style="top:14.1em">Colour space:</span><div class="menu space"><span class="old">Display P3</span><span class="new">sRGB</span><svg class="updown" viewBox="0 0 10 14"><path d="M2 5l3-3 3 3M2 9l3 3 3-3"/></svg></div>
+          <div class="check"></div><span class="gps">Include GPS location</span>
+          <div class="btn cancel"><span class="mid">Cancel</span></div>
+          <div class="btn save"><span class="mid">Save</span></div>
+          <div class="list"><div class="hi"></div>
+            <svg class="tick" viewBox="0 0 12 12"><path d="M2 6.5 4.8 9.5 10 2.5"/></svg>
+            <span style="top:.55em">TIFF 16-bit</span><span style="top:2.3em">TIFF 32-bit float</span><span style="top:4.05em">PNG 16-bit</span><span style="top:5.8em">JPEG</span>
+          </div>
+        </div>
+      </div>
+      <div class="pointer"><svg viewBox="0 0 22 29"><path d="M3 2v20.5l5-4.7 3.2 7.6 3.7-1.6-3.2-7.4h6.8z" fill="#000" stroke="#fff" stroke-width="1.8"/></svg></div>
+    </div></div>
+  </div>
+  <figcaption><span>Click Export, choose a format and save.</span><label class="hold"><input type="checkbox" aria-label="Pause animation"></label></figcaption>
+</figure>
 <p>Click Save. If you haven’t changed the photo since developing it, Latent writes the file straight away. Otherwise it develops the photo first. Your original RAW file is never changed.</p>
 <p>To export several photos at once, use the Export tab described in <a href="../help/#export">Export in Help</a>.</p>
 </section>
